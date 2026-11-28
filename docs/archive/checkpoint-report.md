@@ -8,7 +8,7 @@ How much performance on ogbl-biokg can be obtained from candidate frequency or
 explicit reverse-edge lookup, and what do learned endpoint-dependent scorers add?
 The project audits evaluation behaviour; it does not validate medical claims.
 
-**Interpretation.** The count prior's change on the historical matched candidates measures sensitivity to candidate selection. The primary planned H3 comparison is the paired difference in reciprocal rank between ComplEx and HeadBlind, averaged over matched training and candidate seeds. The November pilot outputs contain insufficient evidence to estimate H3. The [README](../README.md#compare-complex-and-headblind-directly-h3) describes the dedicated validation protocol.
+**Interpretation.** The count prior's change on the historical matched candidates measures sensitivity to candidate selection. The primary planned H3 comparison is the paired difference in reciprocal rank between ComplEx and HeadBlind, averaged over matched training and candidate seeds. The November pilot outputs contain insufficient evidence to estimate H3. The [README](../../README.md#compare-complex-and-headblind-directly-h3) describes the dedicated validation protocol.
 
 ## Data and protocol
 
@@ -85,7 +85,7 @@ Same 963 triples / 1,926 queries; MRR with 95% cluster-bootstrap CIs
 | Count prior | 0.478 [0.457, 0.498] | 0.119 [0.108, 0.130] |
 | Global degree | 0.382 [0.363, 0.401] | 0.090 [0.080, 0.099] |
 
-![MRR by frequency stratum](../results/quick/mrr_by_frequency.png)
+![MRR by frequency stratum](../../results/quick/mrr_by_frequency.png)
 
 Findings:
 

@@ -1,0 +1,329 @@
+{
+  "metric_gates": {
+    "status": "passed",
+    "ogb_version": "1.3.6",
+    "official_backend": "torch_cpu",
+    "official_evaluator_sha256": "cb2d2e7387c1d74043d77214cb2904508bac1e12ac331fa75415facaae40b3f4",
+    "checks": [
+      "first_last_all_ties",
+      "partial_ties",
+      "numpy_vs_official_torch_cpu_parity",
+      "candidate_permutation"
+    ]
+  },
+  "checkpoints": {
+    "head_blind/101": {
+      "best_mrr": 0.3606058745745969,
+      "config": {
+        "batch_size": 256,
+        "checkpoint_every": 250,
+        "learning_rate": 0.001,
+        "log_every": 50,
+        "max_minutes": 20,
+        "negatives": 64,
+        "seed": 101,
+        "selection_max_per_relation": 20,
+        "selection_seed": 71,
+        "steps": 500,
+        "validation_every": 250
+      },
+      "created_at_utc": "2026-11-29T19:58:17.940185+00:00",
+      "data_identity": {
+        "dataset_manifest_sha256": "c771aff600c33b17d5f7d1666ce2e5177167f31139130e60343fcfb835add774",
+        "mapping_sha256": "0d012f8f91dbf0fba55519fedba4ae7306af5a750ea65e1a3efe8204cada7439"
+      },
+      "environment": {
+        "cuda_device_count": 2,
+        "cuda_matmul_tf32": false,
+        "cuda_runtime": "13.0",
+        "cudnn": 92700,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": false,
+        "cudnn_tf32": true,
+        "deterministic_algorithms": false,
+        "device": "cuda:0",
+        "gpu_name": "Tesla T4",
+        "numpy": "2.1.3",
+        "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130"
+      },
+      "kind": "last",
+      "model_config": {
+        "dim": 128,
+        "gamma": null,
+        "n_entities": 93773,
+        "n_relations": 51,
+        "name": "head_blind",
+        "precision": "float32",
+        "seed": 101
+      },
+      "scientific_config_sha256": "f6b86f337ce41130098f3786070a32fe17fa2b75746ecfda0a6884978cc54a1c",
+      "scoring_identity": {
+        "mapping_sha256": "0d012f8f91dbf0fba55519fedba4ae7306af5a750ea65e1a3efe8204cada7439",
+        "split_arrays_sha256": "8299d1100ab98820a95b29f4e617211ae574981af2b40c436eb1c25d795818ad"
+      },
+      "source_sha256": "a65fc69382d8159aca794dc1993cf5e45808544b7e0f97a591549c95a46c3f75",
+      "step": 500,
+      "validation_history": [
+        {
+          "candidate_sha256": "42e43c1a7c1d6bffc7f7a90ead9bcc0167493c29dafa98059a1f2c53e999af46",
+          "evaluation_seconds": 0.20228253099998028,
+          "hits1": 0.16043613707165108,
+          "hits10": 0.5747663551401869,
+          "hits3": 0.31931464174454827,
+          "macro_relation_role_mrr": 0.27554580734641665,
+          "model": "head_blind",
+          "mrr": 0.2851229520671527,
+          "n_queries": 1926,
+          "n_relation_role_cells": 102,
+          "n_triples": 963,
+          "negatives_per_direction": 500,
+          "note": "Validation only; no test/CI claims.",
+          "protocol": "official",
+          "split": "valid",
+          "stage": "preliminary_validation",
+          "step": 250,
+          "training_seed": 101,
+          "validation_rows_sha256": "7b25e11ba519157c897e483d019aef61824fe4855ff42eb0ed1a9a3a0b4a8a66"
+        },
+        {
+          "candidate_sha256": "42e43c1a7c1d6bffc7f7a90ead9bcc0167493c29dafa98059a1f2c53e999af46",
+          "evaluation_seconds": 0.19235633900001403,
+          "hits1": 0.21651090342679127,
+          "hits10": 0.6843198338525441,
+          "hits3": 0.4106957424714434,
+          "macro_relation_role_mrr": 0.35568163096993116,
+          "model": "head_blind",
+          "mrr": 0.3606058745745969,
+          "n_queries": 1926,
+          "n_relation_role_cells": 102,
+          "n_triples": 963,
+          "negatives_per_direction": 500,
+          "note": "Validation only; no test/CI claims.",
+          "protocol": "official",
+          "split": "valid",
+          "stage": "preliminary_validation",
+          "step": 500,
+          "training_seed": 101,
+          "validation_rows_sha256": "7b25e11ba519157c897e483d019aef61824fe4855ff42eb0ed1a9a3a0b4a8a66"
+        }
+      ],
+      "file": "head_blind_101.pt",
+      "file_sha256": "f42d72070d10aed4a0afaf27a86702ee13e61853e0ed720cc692cc2e7b3a56d4",
+      "archive": "head.zip",
+      "archive_member": "20261129T195501_1795982101472171549_pilot_c6c29585/scoring_checkpoint.pt",
+      "archive_sha256": "203b7da93ae6cc0677f9d3615ed9cc324a67e29fefa3d59e0eb445a2b42b0353"
+    },
+    "complex/101": {
+      "best_mrr": 0.015435258926342014,
+      "config": {
+        "batch_size": 256,
+        "checkpoint_every": 250,
+        "learning_rate": 0.001,
+        "log_every": 50,
+        "max_minutes": 20,
+        "negatives": 64,
+        "seed": 101,
+        "selection_max_per_relation": 20,
+        "selection_seed": 71,
+        "steps": 500,
+        "validation_every": 250
+      },
+      "created_at_utc": "2026-11-29T20:01:43.891248+00:00",
+      "data_identity": {
+        "dataset_manifest_sha256": "c771aff600c33b17d5f7d1666ce2e5177167f31139130e60343fcfb835add774",
+        "mapping_sha256": "0d012f8f91dbf0fba55519fedba4ae7306af5a750ea65e1a3efe8204cada7439"
+      },
+      "environment": {
+        "cuda_device_count": 2,
+        "cuda_matmul_tf32": false,
+        "cuda_runtime": "13.0",
+        "cudnn": 92700,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": false,
+        "cudnn_tf32": true,
+        "deterministic_algorithms": false,
+        "device": "cuda:0",
+        "gpu_name": "Tesla T4",
+        "numpy": "2.1.3",
+        "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130"
+      },
+      "kind": "last",
+      "model_config": {
+        "dim": 128,
+        "gamma": null,
+        "n_entities": 93773,
+        "n_relations": 51,
+        "name": "complex",
+        "precision": "float32",
+        "seed": 101
+      },
+      "scientific_config_sha256": "f6b86f337ce41130098f3786070a32fe17fa2b75746ecfda0a6884978cc54a1c",
+      "scoring_identity": {
+        "mapping_sha256": "0d012f8f91dbf0fba55519fedba4ae7306af5a750ea65e1a3efe8204cada7439",
+        "split_arrays_sha256": "8299d1100ab98820a95b29f4e617211ae574981af2b40c436eb1c25d795818ad"
+      },
+      "source_sha256": "a65fc69382d8159aca794dc1993cf5e45808544b7e0f97a591549c95a46c3f75",
+      "step": 500,
+      "validation_history": [
+        {
+          "candidate_sha256": "42e43c1a7c1d6bffc7f7a90ead9bcc0167493c29dafa98059a1f2c53e999af46",
+          "evaluation_seconds": 0.23396335600000384,
+          "hits1": 0.0020768431983385254,
+          "hits10": 0.02336448598130841,
+          "hits3": 0.008307372793354102,
+          "macro_relation_role_mrr": 0.01422420477123608,
+          "model": "complex",
+          "mrr": 0.014700533817536793,
+          "n_queries": 1926,
+          "n_relation_role_cells": 102,
+          "n_triples": 963,
+          "negatives_per_direction": 500,
+          "note": "Validation only; no test/CI claims.",
+          "protocol": "official",
+          "split": "valid",
+          "stage": "preliminary_validation",
+          "step": 250,
+          "training_seed": 101,
+          "validation_rows_sha256": "7b25e11ba519157c897e483d019aef61824fe4855ff42eb0ed1a9a3a0b4a8a66"
+        },
+        {
+          "candidate_sha256": "42e43c1a7c1d6bffc7f7a90ead9bcc0167493c29dafa98059a1f2c53e999af46",
+          "evaluation_seconds": 0.23219946400001845,
+          "hits1": 0.0020768431983385254,
+          "hits10": 0.02699896157840083,
+          "hits3": 0.00778816199376947,
+          "macro_relation_role_mrr": 0.014926572704930533,
+          "model": "complex",
+          "mrr": 0.015435258926342014,
+          "n_queries": 1926,
+          "n_relation_role_cells": 102,
+          "n_triples": 963,
+          "negatives_per_direction": 500,
+          "note": "Validation only; no test/CI claims.",
+          "protocol": "official",
+          "split": "valid",
+          "stage": "preliminary_validation",
+          "step": 500,
+          "training_seed": 101,
+          "validation_rows_sha256": "7b25e11ba519157c897e483d019aef61824fe4855ff42eb0ed1a9a3a0b4a8a66"
+        }
+      ],
+      "file": "complex_101.pt",
+      "file_sha256": "78b8cc4a12a7ac5c453244d1b87369f582fa7db52804ac6c2f31435d9419f835",
+      "archive": "complEx.zip",
+      "archive_member": "20261129T200046_1795982446555792636_pilot_4e7a699c/scoring_checkpoint.pt",
+      "archive_sha256": "c3404fabd0d4d58e59dd7be9b5a6d914212d1647980e2eb4f7da4876e0a9bb93"
+    }
+  },
+  "test_positive_mask": {
+    "identity": {
+      "version": 1,
+      "source_kind": "archive",
+      "source_sha256": "f20b9c4459b8ed95a0340e79bcc814dd401af46b60134ff0ca3edb93a14c488e",
+      "archive_member": "biokg/split/random/test.pt",
+      "train_valid_source_files": {
+        "train": {
+          "sha256": "958ad61478efffda0db28cf05e49c14cba6880e0f2d50d6023aca99b354d0385",
+          "bytes": 138690334
+        },
+        "valid": {
+          "sha256": "e26e85eab6d822a8efbaefbf1dd279393751c8744d8be3eb612b29e524ff8ba4",
+          "bytes": 1405498044
+        }
+      },
+      "mapping": {
+        "version": "biokg_global_lexicographic_v1",
+        "type_order": [
+          "disease",
+          "drug",
+          "function",
+          "protein",
+          "sideeffect"
+        ],
+        "type_sizes": [
+          10687,
+          10533,
+          45085,
+          17499,
+          9969
+        ],
+        "type_offsets": [
+          0,
+          10687,
+          21220,
+          66305,
+          83804
+        ],
+        "global_id_formula": "type_offsets[type_id] + local_id",
+        "n_entities": 93773,
+        "n_relations": 51,
+        "source": "docs/SPEC.md section 4; checked against raw num-node-dict when present"
+      }
+    },
+    "keys_sha256": "49dd1b6abd48b438c9949f64a62b42593ceb17a4f719688c3b401d1449b611a8",
+    "n_keys": 162870,
+    "fingerprint": "71078a48ba32821957083a43a040f9a50da7ea83e2ab2984a35b7b5733537f50",
+    "verified": true,
+    "source_name": "biokg.zip"
+  },
+  "candidate_files": {
+    "311": "205cddfe210cca8c03257df1384b821c16166de6537a235b089984f522213b70",
+    "312": "62ce98bc5fef0148f44af2c3a90e43314617a2386605b11780d718e5d90556c9",
+    "313": "b06bfdb19ec99a9fe7c4de0d991c934bfec7ec4da08fbb1315265b5f5487fd2d"
+  },
+  "validation_rows_sha256": "e71282cc156f3b6edfe80782db7e7437caf09cc89adfc1967759c8cb0185643a",
+  "matched_query_mask_sha256": "1f0489b7d0d4f809147b7ca89e26198b050c2565e9b330de0245e57da4eb8660",
+  "code_commit": "9aa6a15011f9e38230b5885e517081e2490f994d",
+  "run_id": "20261129T202159_1795983719013299100_h3_validation_fcb28edb",
+  "config": {
+    "stage": "preliminary_validation_pilot",
+    "n_validation_triples_selected": 102,
+    "n_validation_triples_total": 162886,
+    "max_per_relation": 2,
+    "row_seed": 71,
+    "device": "cpu",
+    "protocol": "matched_rank_pool1000_k500_v1",
+    "pool_seed": 911,
+    "pool_size": 1000,
+    "negatives_per_query": 500,
+    "candidate_seeds": [
+      311,
+      312,
+      313
+    ],
+    "training_seeds": [
+      101
+    ]
+  },
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "torch": "2.14.1",
+      "numpy": "1.26.4",
+      "ogb": "1.3.6",
+      "pandas": "2.2.2",
+      "scikit-learn": "1.5.1"
+    },
+    "cuda_available": false,
+    "torch_cuda": null
+  },
+  "dataset_archive": {
+    "url": "https://snap.stanford.edu/ogb/data/linkproppred/biokg.zip",
+    "final_url": "https://snap.stanford.edu/ogb/data/linkproppred/biokg.zip",
+    "retrieved_at_utc": "2026-11-29T20:21:02.035241+00:00",
+    "archive_sha256": "f20b9c4459b8ed95a0340e79bcc814dd401af46b60134ff0ca3edb93a14c488e",
+    "archive_bytes": 963312546,
+    "extracted_members": [
+      "biokg/RELEASE_v1.txt",
+      "biokg/raw/num-node-dict.csv.gz",
+      "biokg/split/random/train.pt",
+      "biokg/split/random/valid.pt"
+    ],
+    "test_extracted": false
+  }
+}

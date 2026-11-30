@@ -1,0 +1,63 @@
+{
+  "stage": "preliminary_validation_pilot",
+  "split": "valid",
+  "protocol": "matched_rank_pool1000_k500_v1",
+  "training_seeds": [
+    101
+  ],
+  "candidate_seeds": [
+    311,
+    312,
+    313
+  ],
+  "matched": {
+    "mean": -0.11294624338964812,
+    "ci_low": -0.14803915331331366,
+    "ci_high": -0.08280213015884647,
+    "n_queries": 204,
+    "n_clusters": 102,
+    "n_boot": 1000
+  },
+  "official_common_cohort": {
+    "mean": -0.3827021490859522,
+    "ci_low": -0.44103008010263944,
+    "ci_high": -0.3278573338753167,
+    "n_queries": 204,
+    "n_clusters": 102,
+    "n_boot": 1000
+  },
+  "matched_status": "scored",
+  "official_full_selected_n_queries": 204,
+  "training_seed_delta_rr": {
+    "101": -0.11294624338964811
+  },
+  "training_seed_sample_sd": null,
+  "candidate_seed_delta_rr": {
+    "311": -0.1137492699369212,
+    "312": -0.10504824145319558,
+    "313": -0.12004121877882758
+  },
+  "fingerprints": {
+    "official": [
+      "82f37aa7ef2a00bfb770c540657efab42df0b4dcb7a7626a641e4da9738e0c7d",
+      "c475c52b7f42b4ac826d7dd9fd872ab6cfa8110f4d1d3f13d2ffb3ec0361fff7"
+    ],
+    "matched_311": [
+      "82f37aa7ef2a00bfb770c540657efab42df0b4dcb7a7626a641e4da9738e0c7d",
+      "446a3f4c787632ec11ca2f9a70cf36e22d7e7adba074af36c0521589b14dace9"
+    ],
+    "matched_312": [
+      "82f37aa7ef2a00bfb770c540657efab42df0b4dcb7a7626a641e4da9738e0c7d",
+      "980535790decc34da16ad92be8a6a02eefcd44390ed9e3efa15fd8bfef3a76bf"
+    ],
+    "matched_313": [
+      "82f37aa7ef2a00bfb770c540657efab42df0b4dcb7a7626a641e4da9738e0c7d",
+      "4b75f098d73f4bef8fcc2d2d37c387abf2942f77f00a243e88117d92b141b18b"
+    ]
+  },
+  "bootstrap_seed": 20261110,
+  "wall_seconds": 262.1760840001516,
+  "candidate_files_bytes": 1224384,
+  "scope": "Validation only. Test positives are used solely for filtering matched negatives.",
+  "uncertainty": "Conditional on the supplied exports and negative samples. No confirmatory p-value."
+}

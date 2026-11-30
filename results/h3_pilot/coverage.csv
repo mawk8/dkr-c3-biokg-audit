@@ -1,0 +1,4 @@
+direction,full_pool,reduced_pool,insufficient_eligible,total,excluded,excluded_percent
+head,102,0,0,102,0,0.0
+tail,102,0,0,102,0,0.0
+all,204,0,0,204,0,0.0

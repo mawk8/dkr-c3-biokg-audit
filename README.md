@@ -4,7 +4,7 @@
 
 For a missing drug–side-effect link, a frequency baseline gives commonly recorded side effects high scores for every drug. A scorer that ranks candidates solely by their training frequency within the relation and prediction role achieved **0.4782 MRR** with official candidates and **0.1192** with candidates closer to the answer in training frequency. The scorer and the 1,926 validation queries were held fixed.
 
-[Russian project summary (PDF)](docs/Project_Summary_RU.pdf) · [Result tables](results/quick) · [Reproduction guide](docs/reproduction.md)
+[Russian project summary (PDF)](docs/Project_Summary_RU.pdf) · [Result tables](results/quick) · [Reproduction guide](docs/reproduction.md) · [Plan to the final evaluation](docs/PLAN.md)
 
 ## How candidate choice affects the baseline
 

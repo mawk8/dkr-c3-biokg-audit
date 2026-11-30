@@ -42,3 +42,13 @@ Use `scripts/run_h3.py --full-validation` with six `--checkpoint PATH` arguments
 - To convert an older trusted snapshot, run `python scripts/export_scoring_checkpoint.py work/best.pt work/scoring_checkpoint.pt --original-run work/original-run`. Supply `--completed-checkpoint work/last.pt` for selected-best completion evidence.
 - To rebuild the [English report](Validation_Report.pdf) from the committed evidence and tables, install ReportLab in the report-building environment and run `python scripts/build_validation_report.py`.
 - To rebuild the README figures from the committed aggregate files, install matplotlib in the report-building environment and run `python scripts/plot_readme.py`.
+
+## Choosing a training budget
+
+At batch size 256, 500 updates draw 128,000 positive examples with replacement, about 2.7% of the number of training triples. On the same validation queries, HeadBlind MRR rose from 0.2851 at update 250 to 0.3606 at 500. ComplEx rose from 0.0147 to 0.0154. Its 11 logged minibatch losses ranged from 0.69235 to 0.69381, around the zero-logit reference of ln(2). Each loss describes a different minibatch. A fixed two-pair synthetic check put all four positive answers first and reduced ComplEx loss from 0.6950 to 0.0027. This checks scores, gradients and optimizer updates in a tiny controlled case. [Diagnostics](../results/h3_pilot/learning_diagnostics.json)
+
+The next budget pilot uses seed 101, 5,000 updates, 400 real dimensions, batch 512 and 64 negatives. Use the same learning rate (0.001) for both models in this diagnostic pair. Record official validation at initialization and every 1,000 steps, on up to 200 triples per relation with row seed 71. Initial scores are diagnostic only. Run ComplEx first. After checking completion, costs and finite losses, run HeadBlind under the identical settings. Retain a final last checkpoint and improved best checkpoints. The notebook's training time cap does not include data preparation and archive export.
+
+Use the measured step p90, validation time, candidate generation, disk usage and checkpoint/export time to forecast a common main horizon with 20% headroom. A six-run grid addresses the paired H3 comparison. The wider project also includes TransE, which needs its own budget. Freeze the selection rule, environment, common training inputs and final-test protocol before scoring the test split.
+
+One local CPU measurement prepared all 2,000 stratified validation queries in 5.006 seconds after loading the cache, constructing train statistics and loading the positive filter. This measures candidate generation only. [Timing and environment](../results/h3_pilot/candidate_preparation_timing.json)

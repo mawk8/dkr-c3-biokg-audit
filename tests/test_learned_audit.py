@@ -77,6 +77,24 @@ def test_export_attests_completed_run_and_earliest_best(tmp_path, typed_data, se
     }
 
 
+@pytest.mark.parametrize("cadence, expected_steps", [(1, [1, 2]), (None, [2])])
+def test_last_checkpoint_cadence_and_initial_diagnostic(tmp_path, typed_data, cadence, expected_steps):
+    config = training.TrainConfig(seed=47, steps=2, batch_size=8, negatives=4,
+                                  validation_every=1, checkpoint_every=cadence)
+    model = training.make_model("complex", typed_data, dim=8, seed=config.seed, device="cpu")
+    run_dir = tmp_path / "cadence"
+    result = training.train_model(model, typed_data, config, run_dir, progress=False,
+                                  evaluate_fn=lambda _, step: {"mrr": 1.0 - step / 4},
+                                  evaluate_initial=True)
+
+    assert sorted(path.name for path in (run_dir / "checkpoints").glob("last*.pt")) == [
+        f"last_step_{step:08d}.pt" for step in expected_steps
+    ]
+    assert json.loads((run_dir / "initial_validation.json").read_text()) == {"step": 0, "mrr": 1.0}
+    assert [record["step"] for record in result["validation_history"]] == [1, 2]
+    assert Path(result["best_checkpoint"]).name == "best_step_00000001.pt"
+
+
 def test_migration_cli_accepts_relocated_checkpoints_and_original_metadata(tmp_path, typed_data, selected_run):
     path = Path(__file__).resolve().parents[1] / "scripts" / "export_scoring_checkpoint.py"
     spec = importlib.util.spec_from_file_location("export_checkpoint", path)

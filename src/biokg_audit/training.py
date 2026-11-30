@@ -183,18 +183,20 @@ class TrainConfig:
     negatives: int = 64
     learning_rate: float = 0.001
     log_every: int = 50
-    checkpoint_every: int = 250
+    checkpoint_every: int | None = 250
     max_minutes: float = 20.0
     validation_every: int = 250
     selection_max_per_relation: int | None = 20
     selection_seed: int = 71
 
     def validate(self) -> None:
-        for key in ("steps", "batch_size", "negatives", "log_every", "checkpoint_every",
-                    "validation_every"):
+        for key in ("steps", "batch_size", "negatives", "log_every", "validation_every"):
             value = getattr(self, key)
             if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
                 raise ValueError(f"{key} must be a positive integer")
+        cadence = self.checkpoint_every
+        if cadence is not None and (type(cadence) is not int or cadence <= 0):
+            raise ValueError("checkpoint_every must be a positive integer or None")
         selection = self.selection_max_per_relation
         if selection is not None and (not isinstance(selection, int) or isinstance(selection, bool) or selection <= 0):
             raise ValueError("selection_max_per_relation must be a positive integer or None")
@@ -483,7 +485,8 @@ def restore_scoring_checkpoint(path: str | Path, data: Mapping[str, Any],
 
 def train_model(model: LearnedScorer, data: Mapping[str, Any], config: TrainConfig,
                 run_dir: Path, evaluate_fn: Callable[[LearnedScorer, int], Mapping[str, Any]] | None = None,
-                resume_path: str | Path | None = None, progress: bool = True) -> dict[str, Any]:
+                resume_path: str | Path | None = None, progress: bool = True, *,
+                evaluate_initial: bool = False) -> dict[str, Any]:
     """Train uniform typed batches and write immutable pilot artifacts.
 
     evaluate_fn(model, step) must use one fixed train-independent validation ID
@@ -493,6 +496,7 @@ def train_model(model: LearnedScorer, data: Mapping[str, Any], config: TrainConf
     validation or checkpoint write may exceed the remaining time. It is not a
     full final-run benchmark. Resume requires identical scientific config, source,
     data identities and recorded device/software environment.
+    evaluate_initial stores a step-zero diagnostic separately on a fresh run.
     """
     config.validate()
     if config.seed != model.seed:
@@ -512,6 +516,7 @@ def train_model(model: LearnedScorer, data: Mapping[str, Any], config: TrainConf
     best_mrr: float | None = None
     best_checkpoint: str | None = None
     last_checkpoint: str | None = None
+    last_saved_step: int | None = None
     validation_history: list[dict[str, Any]] = []
     batch_hashes: list[dict[str, Any]] = []
     timings: list[float] = []
@@ -559,6 +564,8 @@ def train_model(model: LearnedScorer, data: Mapping[str, Any], config: TrainConf
         best_mrr = checkpoint["best_mrr"]
         best_checkpoint = checkpoint["best_checkpoint"]
         last_checkpoint = str(resume)
+        if checkpoint["kind"] == "last":
+            last_saved_step = step
         validation_history = checkpoint["validation_history"]
         batch_hashes = checkpoint["first_batch_hashes"]
         timings = checkpoint["step_seconds"]
@@ -585,7 +592,7 @@ def train_model(model: LearnedScorer, data: Mapping[str, Any], config: TrainConf
         history.flush()
 
     def save(kind: str) -> str:
-        nonlocal last_checkpoint, best_checkpoint
+        nonlocal last_checkpoint, best_checkpoint, last_saved_step
         path = _unused_path(run_dir / "checkpoints", f"{kind}_step_{step:08d}", ".pt")
         if kind == "best":
             best_checkpoint = str(path)
@@ -610,14 +617,32 @@ def train_model(model: LearnedScorer, data: Mapping[str, Any], config: TrainConf
             "total_wall_seconds": previous_wall_seconds + time.perf_counter() - started}
         with path.open("xb") as handle:
             torch.save(payload, handle)
+        if kind == "last":
+            last_saved_step = step
         log({"event": "checkpoint", "step": step, "kind": kind, "path": str(path)})
         return str(path)
+
+    def validate_at(step: int) -> dict[str, Any]:
+        model.eval()
+        try:
+            with torch.no_grad():
+                metrics = dict(evaluate_fn(model, step))
+        finally:
+            model.train()
+        mrr = float(metrics["mrr"])
+        if not math.isfinite(mrr) or not 0 <= mrr <= 1:
+            raise ValueError("Validation mrr must be finite and in [0,1]")
+        record = {**metrics, "step": step, "mrr": mrr}
+        _canonical(record)
+        return record
 
     stop_reason = "completed_requested_steps"
     try:
         log({"event": "resume" if checkpoint is not None else "start", "step": step,
              "runtime_config": asdict(config)})
         model.train()
+        if evaluate_initial and checkpoint is None and evaluate_fn is not None:
+            _json_new(run_dir / "initial_validation.json", validate_at(0))
         bar = tqdm(total=config.steps, initial=step, desc="train", unit="step", disable=not progress)
         while step < config.steps:
             if time.perf_counter() - started >= config.max_minutes * 60:
@@ -650,27 +675,19 @@ def train_model(model: LearnedScorer, data: Mapping[str, Any], config: TrainConf
                      "step_seconds": timings[-1]})
                 bar.set_postfix(loss=f"{float(loss.detach().cpu()):.4f}", refresh=False)
             if evaluate_fn is not None and (step % config.validation_every == 0 or step == config.steps):
-                model.eval()
-                try:
-                    with torch.no_grad():
-                        metrics = dict(evaluate_fn(model, step))
-                finally:
-                    model.train()
-                mrr = float(metrics["mrr"])
-                if not math.isfinite(mrr) or not 0 <= mrr <= 1:
-                    raise ValueError("Validation mrr must be finite and in [0,1]")
-                record = {"step": step, **metrics}
-                _canonical(record)  # Reject non-JSON/nonfinite callback metadata before save.
+                record = validate_at(step)
+                mrr = record["mrr"]
                 validation_history.append(record)
                 log({"event": "validation", **record})
                 if best_mrr is None or mrr > best_mrr:
                     best_mrr = mrr
                     save("best")
-            if step % config.checkpoint_every == 0:
+            if config.checkpoint_every is not None and step % config.checkpoint_every == 0:
                 save("last")
         bar.close()
         # Keep the current snapshot even if the wall-time cap interrupted the pilot.
-        save("last")
+        if last_saved_step != step:
+            save("last")
         elapsed = time.perf_counter() - started
         result = {
             "scope": "preliminary_validation_pilot", "completed_steps": step,

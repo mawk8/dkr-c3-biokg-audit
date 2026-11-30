@@ -1,0 +1,42 @@
+{
+  "formula_checks": {
+    "scope": "synthetic_model_gates",
+    "transe": "passed",
+    "complex": "passed",
+    "head_blind": "passed"
+  },
+  "synthetic_fit": {
+    "initial_loss": 0.6950399279594421,
+    "final_loss": 0.0027320394292473793,
+    "correctly_ordered": 4,
+    "queries": 4
+  },
+  "pilot_traces": [
+    {
+      "archive": "head.zip",
+      "logged_batches": 11,
+      "loss_min": 0.46366822719573975,
+      "loss_max": 0.6943950057029724,
+      "logged_batch_mean_loss": 0.5849701843478463,
+      "loss_first": 0.6943950057029724,
+      "loss_last": 0.46366822719573975,
+      "validation_mrr": {
+        "250": 0.2851229520671527,
+        "500": 0.3606058745745969
+      }
+    },
+    {
+      "archive": "complEx.zip",
+      "logged_batches": 11,
+      "loss_min": 0.6923496127128601,
+      "loss_max": 0.6938080787658691,
+      "logged_batch_mean_loss": 0.6930567622184753,
+      "loss_first": 0.6923496127128601,
+      "loss_last": 0.6929632425308228,
+      "validation_mrr": {
+        "250": 0.014700533817536793,
+        "500": 0.015435258926342014
+      }
+    }
+  ]
+}

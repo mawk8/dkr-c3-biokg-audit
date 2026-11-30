@@ -38,6 +38,14 @@ HeadBlind’s lead narrowed under rank-pool sampling. The paired ComplEx-minus-H
 
 ![Official and rank-pool validation MRR for HeadBlind and ComplEx on the same 204 queries](results/h3_pilot/model_comparison.png)
 
+### Follow-up after 5,000 updates
+
+Both models trained with seed 101, 400 real dimensions, batch size 512 and 64 negatives. On the 15,536 official queries used to select checkpoints, the best HeadBlind checkpoint (step 4,000) scored 0.4232 MRR and the best ComplEx checkpoint (step 5,000) scored 0.5269. The paired difference was +0.1037 [0.0964, 0.1113] on these selection queries. [Selection metrics](results/h3_pilot_5000/official_selection.json)
+
+![Official selection MRR across training updates for ComplEx and HeadBlind](results/h3_pilot_5000/learning_curve.png)
+
+For a fixed-horizon comparison, we rescored the **last** checkpoint of each model (step 5,000) on the same 204 queries and the same three sets of rank-pool candidates as the earlier H3 pilot. ComplEx scored **0.1828 MRR** and HeadBlind **0.1526**. The paired difference was **+0.0302** (95% cluster-bootstrap interval **−0.0225 to +0.0827**). This interval includes zero. The two pilots also used different dimensions and batch sizes, so the shift in the estimated difference cannot be attributed to training duration alone. Both pilots use one training seed. [Paired results](results/h3_pilot_5000/summary.json) · [Per-draw scores](results/h3_pilot_5000/per_seed.csv)
+
 ## Reproduce the baseline results
 
 Run from the repository root in a clean Python environment.

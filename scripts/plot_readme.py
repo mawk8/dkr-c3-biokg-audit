@@ -62,6 +62,21 @@ def main():
           RESULTS / "quick/candidate_protocols.png",
           [[bounds[m,p] for m in models] for p in ("official", "matched_nearest")])
 
+    curve = RESULTS / "h3_pilot_5000/learning_curve.csv"
+    if curve.is_file():
+        measurements = rows(curve)
+        fig, ax = plt.subplots(figsize=(7.2, 3.6), constrained_layout=True)
+        for model, label, color in zip(("head_blind", "complex"), ("HeadBlind", "ComplEx"), COLORS):
+            points = [r for r in measurements if r["model"] == model]
+            ax.plot([int(r["step"]) for r in points], [float(r["mrr"]) for r in points],
+                    marker="o", color=color, label=label)
+        ax.set(xlabel="Training updates", ylabel="Validation MRR", ylim=(0, .6),
+               title="Learning curves on 15,536 official selection queries (seed 101)")
+        ax.grid(axis="y", alpha=.18)
+        ax.legend(frameon=False)
+        fig.savefig(curve.with_suffix(".png"), dpi=160)
+        plt.close(fig)
+
     path = RESULTS / "h3_pilot/per_seed.csv"
     if path.is_file():
         data = rows(path)

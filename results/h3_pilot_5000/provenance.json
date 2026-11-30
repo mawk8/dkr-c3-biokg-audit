@@ -1,0 +1,16 @@
+{
+  "source_run": "20261130T191230_1796065950781978600_h3_validation_fcb28edb",
+  "checkpoint_hashes": {
+    "head_blind/101": "b48fd42dd0045fc617904084733e61328ac89e540404382512ed4c21094a9f55",
+    "complex/101": "ef53d87f9bc7ba2487131cc2b7864bd5f540e9dedcea036cbab60ec6e56fee5c"
+  },
+  "candidate_files": {
+    "311": "205cddfe210cca8c03257df1384b821c16166de6537a235b089984f522213b70",
+    "312": "62ce98bc5fef0148f44af2c3a90e43314617a2386605b11780d718e5d90556c9",
+    "313": "b06bfdb19ec99a9fe7c4de0d991c934bfec7ec4da08fbb1315265b5f5487fd2d"
+  },
+  "validation_rows_sha256": "e71282cc156f3b6edfe80782db7e7437caf09cc89adfc1967759c8cb0185643a",
+  "matched_query_mask_sha256": "1f0489b7d0d4f809147b7ca89e26198b050c2565e9b330de0245e57da4eb8660",
+  "candidate_files_match_500_step_run": true,
+  "previous_run": "20261129T202159_1795983719013299100_h3_validation_fcb28edb"
+}

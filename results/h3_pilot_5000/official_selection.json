@@ -1,0 +1,43 @@
+{
+  "scope": "Official validation on checkpoint-selection queries, selected best per model, single training seed. Interval conditional on selection and weights.",
+  "training_seed": 101,
+  "completed_steps": 5000,
+  "dim": 400,
+  "batch_size": 512,
+  "training_negatives": 64,
+  "learning_rate": 0.001,
+  "candidate_sha256": "eed07c8cf36259b3f4b660b500522874fb1f01adaf68278cbb61ca23d34dc6b7",
+  "rows_sha256": "41b76a08f392544d114222ffe506e1246fe13d809d951b7be4892efa2ef7b948",
+  "first_10_batch_hashes_match": true,
+  "models": {
+    "head_blind": {
+      "source_run": "20261130T094654_1796032014865979571_pilot_f481caf1",
+      "selected_step": 4000,
+      "mrr": 0.4232485091073461,
+      "hits10": 0.7516735324407827,
+      "final_step_mrr": 0.42089046252523254,
+      "training_invocation_s": 126.85946155800002,
+      "step_p90_s": 0.020937361900018915
+    },
+    "complex": {
+      "source_run": "20261130T091136_1796029896500125138_pilot_3ff4f6ae",
+      "selected_step": 5000,
+      "mrr": 0.5269292858460838,
+      "hits10": 0.850090113285273,
+      "final_step_mrr": 0.5269292858460838,
+      "training_invocation_s": 172.32154108900005,
+      "step_p90_s": 0.030609291600001143
+    }
+  },
+  "complex_minus_headblind": {
+    "group": "all",
+    "metric": "delta_rr",
+    "mean": 0.1036807767387394,
+    "ci_low": 0.09638921292382484,
+    "ci_high": 0.11130653528531721,
+    "n_queries": 15536,
+    "n_clusters": 7768,
+    "n_boot": 1000,
+    "excludes_zero": true
+  }
+}

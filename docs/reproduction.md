@@ -1,10 +1,24 @@
 # Reproducing the validation experiments
 
-Run repository commands from the root. The [README](../README.md#reproduce-the-baseline-results) gives the installation, tests, and baseline commands.
+Run commands from the repository root. Install the pinned CPU requirements in a fresh environment with `python -m pip install -r requirements.txt`. For Kaggle, use the standalone notebook with the recorded T4 software environment.
+
+## Inspect or rebuild the full result
+
+The [audited tables](../results/full_validation) and [frequency and reverse-edge summaries](../results/validation_strata) are small enough to read directly. Regenerate the six-page report and figure with `python scripts/build_full_validation_report.py`.
+
+For independent recomputation from the private full-validation score transfer, run the commands below with the actual ZIP path. Use fresh output directories. The second command requires the verified train/validation cache in `work` used during the project.
+
+```bash
+python scripts/audit_full_validation.py SCORE_TRANSFER.zip work/verified-full
+python scripts/summarize_validation_strata.py SCORE_TRANSFER.zip --workspace work --out work/verified-strata
+python -m pytest -q tests
+```
+
+The transfer contains per-query ranks, candidate diagnostics and hashes. Raw frequency-matched candidate arrays are retained separately in the saved Kaggle output. The audit checks the recorded input fingerprints across all nine models. Regeneration from the compact Git tables does not require the transfer.
 
 ## December validation series
 
-The approved compute **recipe** uses nine T4 jobs of 50,000 updates followed by one shared validation job. The account holder reported 24.4 hours available before training. The notebook starts disabled. Use it after authorization for the series. [Decision](../configs/validation_decision.json) · [Budget](../results/compute_budget/README.md)
+The completed series used nine T4 jobs of 50,000 updates followed by one shared validation job. The account holder reported 24.4 hours available before training. The notebook starts disabled. The following instructions describe how it was run. [Decision](../configs/validation_decision.json) · [Budget](../results/compute_budget/README.md)
 
 1. Open the [December validation notebook](../notebooks/C3_Kaggle_Validation_Series.ipynb). To rebuild it into a new file, run `python scripts/build_validation_series.py C3_validation_copy.ipynb`. The decision can be reproduced offline with `python scripts/forecast_budget.py --quota-hours 24.4`.
 2. Prepare the trusted public train/valid Kaggle input or enable the notebook's explicit dataset download. Use T4 and the same notebook revision throughout. Save each job as a private notebook version so outputs remain available once the session ends. The forecast assumes at least 12 decimal GB of scratch space per training session and 22 GB for scoring.
@@ -12,7 +26,9 @@ The approved compute **recipe** uses nine T4 jobs of 50,000 updates followed by 
 4. In one evaluation session set `MODE = "score"`. Set `SCORE_INPUTS` to all nine private training transfers and `MATCHED_MASK_PATH` to the previous audit's verified `keys.npy`. The SHA-256 is `49dd1b6abd48b438c9949f64a62b42593ceb17a4f719688c3b401d1449b611a8`. This precomputed filter is supplied only to the candidate builder. The evaluator verifies the dataset, weights, selection history, batch streams and query/candidate fingerprints.
 5. Download the score ZIP and the three raw candidate arrays from the retained output. Keep all ZIPs, candidate files, per-query evidence, logs and weights locally under the project results directory. Publish compact aggregates only. Read `summary.json` for paired differences and uncertainty, `per_seed.csv` and `model_metrics.csv` for the nine models and draws, and `coverage.csv` for omissions by relation, direction, frequency and reverse-edge stratum.
 
-## Data and outputs
+## Historical baseline data and outputs
+
+The November pilot notebooks, sample sizes and tuning decisions are documented in [pilot history](pilot_history.md). The six-page full-validation report uses the December tables.
 
 The baseline command downloads ogbl-biokg. To reuse a trusted local OGB copy, replace `--download` with `--input-dir PATH`. The selected folder (or its `biokg/` or `ogbl_biokg/` subfolder) must contain `train.pt` and `valid.pt` under `split/random/`, along with `test.pt` there when using test-positive filtering. The original split files use pickle. The standalone baseline and H3 commands use test positives solely to filter known positives from generated candidates. The baseline command supports a train/valid-only filtering ablation through `--no-test-filter`.
 
@@ -38,13 +54,13 @@ python scripts/run_h3.py --pilot --max-per-relation 2 --input-dir /path/to/biokg
 
 Read `summary.json` for the paired estimate, interval, and runtime, `coverage.csv` for exclusions, and `averaged_per_query.csv` for the query-level values entering the interval. The [recorded H3 pilot](../results/h3_pilot) used this two-triples-per-relation cap. All 204 selected query directions had a full pool. The paired interval is conditional on the two seed-101 checkpoints and the three candidate draws. The notebook’s default validation sample is larger. The [verified official-candidate results](../results/official_pilot_audit.csv) use that 1,926-query sample.
 
-## Full validation protocol
+## Earlier two-model H3 entry point
 
 After filtering known positives, H3 forms a pool of the nearest 1,000 eligible entities for each query in normalized training-frequency rank, breaking distance ties with a fixed hash. Candidate seeds 311, 312, and 313 each draw 500 distinct alternatives. The primary comparison includes query directions with a full pool. Both models use the same queries and candidates. The official comparison on that same cohort helps distinguish candidate-pool effects from changes in which queries qualify.
 
-Full validation requires two models and three training seeds (101, 202, and 303). In the notebook set `H3_FULL_SELECTION = True` and `PILOT_CHECKPOINT_KIND = "best"`. Each run must finish the common budget S. Selection uses official candidates and up to 200 triples per relation (seed 71), evaluated every `max(1000, S // 5)` updates and at S. The earliest checkpoint reaching the highest MRR wins. Its export records the selection history and the completed final checkpoint’s hash.
+The earlier two-model H3 entry point requires two models and three training seeds (101, 202, and 303). In the notebook set `H3_FULL_SELECTION = True` and `PILOT_CHECKPOINT_KIND = "best"`. Each run must finish the common budget S. Selection uses official candidates and up to 200 triples per relation (seed 71), evaluated every `max(1000, S // 5)` updates and at S. The earliest checkpoint reaching the highest MRR wins. Its export records the selection history and the completed final checkpoint’s hash.
 
-Use `scripts/run_h3.py --full-validation` with six `--checkpoint PATH` arguments and the same data source. The program averages ComplEx-minus-HeadBlind differences within each query across training and candidate seeds before computing the cluster-bootstrap interval. Full validation and locked final-test results remain pending.
+Use `scripts/run_h3.py --full-validation` with six `--checkpoint PATH` arguments and the same data source. The program averages ComplEx-minus-HeadBlind differences within each query across training and candidate seeds before computing the cluster-bootstrap interval. For the completed nine-model validation grid, see the [audited full results](../results/full_validation/verified_summary.json).
 
 ## Other entry points
 

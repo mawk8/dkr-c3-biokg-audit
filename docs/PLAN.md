@@ -1,5 +1,11 @@
 # December 1 decision and path to submission
 
+## Current status after the returned Kaggle exports
+
+All nine training jobs completed. The full validation score transfer covers 325,772 queries, all with a full matched pool. An independent rank audit reproduced the paired MRR gap of +0.3709 [0.3690, 0.3729] from 36 per-query score files. The scoring session through export took 38 min 51 s. [Read the current report](Full_Validation_Report.pdf) · [Inspect the audit](../results/full_validation/verified_summary.json)
+
+The next milestone is team approval of the held-out protocol, followed by one recorded test evaluation. A validation result can already be defended using the [eight-minute outline](defense_ru.md). The schedule and budgets below record the original decision.
+
 **The common horizon is 50,000 updates.** On December 1 the account holder reported **24 h 24 min free out of 30 h** after the TransE probe. Nine T4 training jobs and one shared full-validation job are forecast to occupy 6.192 GPU-hours. The exact reservation is 7.431 hours with 20% headroom. Training requires separate authorization. [Recorded decision](../configs/validation_decision.json)
 
 | Steps per job | Nine update loops only, GPU-h | Nine training sessions | Shared scoring session | Total open GPU-h | Required quota, rounded up |
@@ -8,7 +14,7 @@
 | 25,000 | 1.592 | 2.846 | 1.567 | 4.413 | 5.30 |
 | **50,000** | **3.184** | **4.625** | **1.567** | **6.192** | **7.44** |
 
-The completed TransE T4 probe ran 550 updates. Its steady-state p90 after 50 warm-up updates was 24.87 ms. Evaluation on 15,536 queries took 2.28 s, ZIP creation 36.53 s and notebook start through export 5 min 24 s. The forecast charges CPU work while the GPU session is open, five official validations per job, checkpoint writes, one shared candidate build, up to 36 full scoring passes, paired analysis, file export and a start/finish allowance for each session. The full series has yet to run. [Measurements, assumptions and disk estimates](../results/compute_budget/README.md)
+The completed TransE T4 probe ran 550 updates. Its steady-state p90 after 50 warm-up updates was 24.87 ms. Evaluation on 15,536 queries took 2.28 s, ZIP creation 36.53 s and notebook start through export 5 min 24 s. The forecast charged CPU work while the GPU session was open, five official validations per job, checkpoint writes, one shared candidate build, up to 36 full scoring passes, paired analysis, file export and a start/finish allowance for each session. [Measurements, assumptions and disk estimates](../results/compute_budget/README.md)
 
 ## Frozen validation recipe
 

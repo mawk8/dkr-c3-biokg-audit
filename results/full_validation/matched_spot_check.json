@@ -1,0 +1,15 @@
+{
+  "queries": 102,
+  "candidate_draws": 306,
+  "selection": "one random validation triple per relation, NumPy default_rng(71), both directions",
+  "fields": [
+    "mean_abs_rank_distance",
+    "mean_signed_log_count_difference",
+    "mean_abs_log_count_difference",
+    "fraction_equal_count",
+    "fraction_lower_count",
+    "fraction_higher_count"
+  ],
+  "tolerance": 1e-12,
+  "scope": "Regenerated candidate diagnostics compared with archived values. The exported diagnostics do not uniquely identify each raw candidate array."
+}

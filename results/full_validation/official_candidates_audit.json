@@ -1,0 +1,6 @@
+{
+  "query_count": 325772,
+  "negatives_per_query": 500,
+  "candidate_sha256": "0b6ff16fa6915adf9c0a6eb9b11bd53a6092f251a1da162e3afb0e0c40a27f1c",
+  "source": "Local official validation arrays verified against five archive manifest SHA-256 values."
+}

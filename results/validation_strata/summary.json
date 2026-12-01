@@ -1,0 +1,46 @@
+{
+  "stage": "preliminary_full_validation",
+  "n_queries": 325772,
+  "archive_sha256": "f0efb638f7342a775d9b89915d62471064631f6e749b6e3fd0458e6948f7f7ca",
+  "overall": {
+    "mean_abs_rank_distance": 0.08033140431024359,
+    "mean_signed_log_count_difference": -1.2678376963923577,
+    "mean_abs_log_count_difference": 1.395922735193123,
+    "fraction_equal_count": 0.11387445002435245,
+    "fraction_lower_count": 0.6646855019256822,
+    "fraction_higher_count": 0.22144004804996537,
+    "matched_count_prior_mrr": 0.11628091649182032,
+    "count_prior": 0.33812975178679144,
+    "reverse_lookup": 0.33812975178679144,
+    "degree_prior": 0.2827050855103184,
+    "random_seed101": 0.013490418046263887,
+    "matched_delta_rr": 0.370932786269527,
+    "official_delta_rr": 0.39952419287796376
+  },
+  "h1": {
+    "rho": 0.36234386948958036,
+    "relation_block_ci95": [
+      0.019610434074963778,
+      0.6376633968704101
+    ],
+    "n_eligible_cells": 84,
+    "n_eligible_relations": 42,
+    "n_excluded_cells": 18,
+    "n_boot": 1000,
+    "bootstrap_seed": 20261110,
+    "undefined_fraction": 0.0
+  },
+  "h2": {
+    "eligible_relations": [],
+    "interaction": null,
+    "reverse_stratum_queries": {
+      "absent": 201006,
+      "not_applicable": 124766
+    },
+    "reverse_stratum_clusters": {
+      "absent": 100503,
+      "not_applicable": 62383
+    }
+  },
+  "scope": "Descriptive H1/H2. Official scorer scores recomputed on train/valid only. Matched CountPrior from higher/equal counts in each of the three exported candidate draws."
+}

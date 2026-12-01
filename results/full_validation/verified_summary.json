@@ -1,0 +1,67 @@
+{
+  "stage": "preliminary_full_validation",
+  "split": "valid",
+  "n_queries": 325772,
+  "n_clusters": 162886,
+  "scorer_passes": 36,
+  "midranks_verified": 11727792,
+  "full_pool_coverage": 1.0,
+  "official": {
+    "mean": 0.3995241928779638,
+    "ci_low": 0.3973998376474614,
+    "ci_high": 0.40152534850727695,
+    "n_queries": 325772,
+    "n_clusters": 162886,
+    "n_boot": 1000
+  },
+  "matched": {
+    "mean": 0.370932786269527,
+    "ci_low": 0.3689692539471171,
+    "ci_high": 0.3728882480654561,
+    "n_queries": 325772,
+    "n_clusters": 162886,
+    "n_boot": 1000
+  },
+  "training_seed_delta_rr": {
+    "101": 0.3720027053454751,
+    "202": 0.367170819078993,
+    "303": 0.37362483438411304
+  },
+  "candidate_seed_delta_rr": {
+    "311": 0.3710391057701971,
+    "312": 0.3707738275253087,
+    "313": 0.37098542551307534
+  },
+  "candidate_stream_fingerprints": {
+    "official": [
+      "3c8d5f0a67b025e2d5969ef01ff3a62cb165769b141e62077dfcb6c7504458f2",
+      "0b6ff16fa6915adf9c0a6eb9b11bd53a6092f251a1da162e3afb0e0c40a27f1c"
+    ],
+    "matched_311": [
+      "3c8d5f0a67b025e2d5969ef01ff3a62cb165769b141e62077dfcb6c7504458f2",
+      "815703f8f83d00b94ee903ec4557b5f74eff7cbd088c5ad7e53402b5f59b2a12"
+    ],
+    "matched_312": [
+      "3c8d5f0a67b025e2d5969ef01ff3a62cb165769b141e62077dfcb6c7504458f2",
+      "3d38e4e25e7301ba4be42f97f97da71a0bcfbd64b078622a1b50b989dc70a899"
+    ],
+    "matched_313": [
+      "3c8d5f0a67b025e2d5969ef01ff3a62cb165769b141e62077dfcb6c7504458f2",
+      "8456c4ab35159b18a1bf6cb00d5af60e4831e17fe282b1130a4cc8e3f103eb0b"
+    ]
+  },
+  "candidate_file_digests_recorded": {
+    "311": "d5e705686461614348a58da1c0f18dd538b65a4df3f18d8a7cc6fbf3972eaa54",
+    "312": "b7f1baed330353a2c218f1198e3057cde386994b806fafc182aae432facaecb3",
+    "313": "e444a01915bcafe671075169ebe8b0ac972af245e0625ecbf76cb2abb387a35e"
+  },
+  "candidate_verification": "Per-pass input fingerprints agree for all nine checkpoints; raw candidate arrays are outside this transfer.",
+  "bootstrap": "1000 paired multinomial cluster resamples, seed 20261110. Conditional on these weights and draws.",
+  "scoring_time": {
+    "export_seconds": 22.40830364700014,
+    "session_seconds_through_export": 2331.4293196350004,
+    "archive_bytes_before_timing_record": 532490773
+  },
+  "source_archive_sha256": "f0efb638f7342a775d9b89915d62471064631f6e749b6e3fd0458e6948f7f7ca",
+  "source_archive": "20261201T155023_1796140223212083505_series_score_72a57f08_transfer.zip"
+}

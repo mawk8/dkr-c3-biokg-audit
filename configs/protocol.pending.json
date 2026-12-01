@@ -1,0 +1,147 @@
+{
+  "protocol_version": "c3-locked-test-v1",
+  "code_commit": "f9c1d4f2d7ce72a0b09d1fc3a5521b27e8495146",
+  "config_sha256": "4701755f639a3be0894e0d660daae11bd8ec87fd8f50eb588c70f048739e80b3",
+  "environment_sha256": "c6afa061de400f25348440845d83da067105478be6ffaecc03ae47e8022880f1",
+  "dataset_manifest_sha256": "8299d1100ab98820a95b29f4e617211ae574981af2b40c436eb1c25d795818ad",
+  "dataset_identity_definition": "portable typed train/valid split array manifest fingerprint",
+  "entity_mapping_sha256": "0d012f8f91dbf0fba55519fedba4ae7306af5a750ea65e1a3efe8204cada7439",
+  "frequency_bins_sha256": "610336b6106765d3421f15b5dbe5ab19b207fe6e9347b5667c73608ac483d1ea",
+  "validation_selection_ids_sha256": "41b76a08f392544d114222ffe506e1246fe13d809d951b7be4892efa2ef7b948",
+  "archive_sha256": "f20b9c4459b8ed95a0340e79bcc814dd401af46b60134ff0ca3edb93a14c488e",
+  "source_files_sha256": {
+    "scripts/locked_evaluate.py": "76c81eef9e02a23e49620eb3d838a0bce1613768115e73fc3b3734caa3801552",
+    "scripts/run_h3.py": "7cc2db4b9b38d45350b4d8d18137015cc248db937cf9cb695fe074407be3503b",
+    "scripts/score_validation_series.py": "3da65cc359e874d1371b9b3ceaa6b259b7bf53e28e2728b1bd20e943b6acb562",
+    "src/biokg_audit/__init__.py": "98e7fc2df87a9266d164dd0e7197e9dab51487a922015893f65614af7e08c1f7",
+    "src/biokg_audit/baselines.py": "87fe91678bd08f40739bd13cd928808678eb7ae02e70d2964feef5ccafde99aa",
+    "src/biokg_audit/data.py": "558f35dfa7f3dfa7aab44559e9eebfdfa368b8fe7ba0c11f078a90aae31e716c",
+    "src/biokg_audit/evaluate.py": "3ae87feec3bca4a73e82c8eac378bda2e719f0958fcff83599892dd5c6b21d43",
+    "src/biokg_audit/matched.py": "e4a1ed1cc5c1be0dcb1c23eedf65afb7374a01c3abf8348d8516f0dee4c7da27",
+    "src/biokg_audit/stats.py": "15147da2dcff6764bc7e5b0e8afc2b93a91b5efe9c80ed20722b0c942e5ed7aa",
+    "src/biokg_audit/training.py": "b7515037c2d749cd2ecd1f0aeb805745bf4379850f5cb3a92dc75e87f973f76a",
+    "src/biokg_audit/workflow.py": "13f89540bb56bbd69a2c7b0a56b0d7686d8910cfe1363a77db4b94f1fba66eb5"
+  },
+  "policy": {
+    "split": "test",
+    "models": [
+      "complex",
+      "head_blind",
+      "transe"
+    ],
+    "training_seeds": [
+      101,
+      202,
+      303
+    ],
+    "random_score_seeds": [
+      101,
+      202,
+      303
+    ],
+    "train_steps": 50000,
+    "train_batch_size": 512,
+    "train_negative_count": 64,
+    "real_dimensions": 400,
+    "learning_rate": 0.001,
+    "checkpoint_selection": "earliest maximum official validation micro-MRR at 10k intervals",
+    "baselines": [
+      "random",
+      "count_prior",
+      "global_degree",
+      "reverse",
+      "reverse_only"
+    ],
+    "candidate_seeds": [
+      311,
+      312,
+      313
+    ],
+    "pool_seed": 911,
+    "pool_size": 1000,
+    "negatives": 500,
+    "matched_policy": "matched_rank_pool1000_k500_v1",
+    "primary_cohort": "all full_pool query directions",
+    "metrics": [
+      "mrr",
+      "hits1",
+      "hits3",
+      "hits10"
+    ],
+    "rank": "1 + greater + equal/2",
+    "primary": "micro mean paired RR(ComplEx) - RR(HeadBlind), seed/draw means within query",
+    "bootstrap_seed": 20261110,
+    "bootstrap_replicates": 1000,
+    "bootstrap_rule": "resample edge clusters; query-weighted percentile 95% interval",
+    "confirmatory_family": [
+      "H3"
+    ],
+    "sign_flip_p_value": false
+  },
+  "checkpoint_sha256": {
+    "complex/101": "dccab1eb7c94480e5fb301ea22e42689b47e12d920f5fb6fe2e8ef383d5c7049",
+    "head_blind/101": "6b17d16617950ee05160a32f5e8be5a719667acb91cdd3d2450bf4d8e085a96f",
+    "transe/101": "04adfbd9b292e570fed60798d4cecc03f16d1c870c3ca21940ee37a4d303607f",
+    "complex/202": "e30f4a63123cb4e10c6cceb81eabda794b569dc1208fbab7ab76dca6d26b948d",
+    "head_blind/202": "fcb44d645d085c740b8cce15b55beb246d05f7f268cf9eee9c7ecf6c2e25045a",
+    "transe/202": "78d875d9aba5673ee72e4dc37a57739cf8aa9215e66632b726af0a0840069541",
+    "complex/303": "90f07d04ef4aaff2dd100f8ce85d935fc2abb8460e0cc05d41854044705e954e",
+    "head_blind/303": "ebfa6c8b1a6c007d7e984efbf2fc26664191925fdaac418e1d0c4e5116ab3285",
+    "transe/303": "85d7d024c338ce0032c6995921f94b93c7a32b5ce11be03b681815ceb6595530"
+  },
+  "selected_step_by_model_seed": {
+    "complex/101": 50000,
+    "head_blind/101": 50000,
+    "transe/101": 40000,
+    "complex/202": 30000,
+    "head_blind/202": 20000,
+    "transe/202": 10000,
+    "complex/303": 50000,
+    "head_blind/303": 50000,
+    "transe/303": 30000
+  },
+  "training_seeds": [
+    101,
+    202,
+    303
+  ],
+  "candidate_seeds": [
+    311,
+    312,
+    313
+  ],
+  "random_score_seeds": [
+    101,
+    202,
+    303
+  ],
+  "train_steps": 50000,
+  "train_batch_size": 512,
+  "train_negative_count": 64,
+  "model_hyperparameters": {
+    "real_dim": 400,
+    "lr": 0.001,
+    "optimizer": "Adam",
+    "precision": "float32"
+  },
+  "checkpoint_selection_rule": "earliest maximum of official validation micro-MRR; finish full common horizon",
+  "matched_policy": "matched_rank_pool1000_k500_v1, pool seed 911",
+  "primary_cohort_rule": "all full-pool query directions; fail on scorer mismatch",
+  "hypotheses": {
+    "H3": "paired matched MRR of ComplEx minus HeadBlind",
+    "H1_H2": "descriptive"
+  },
+  "metrics": [
+    "MRR",
+    "Hits@1",
+    "Hits@3",
+    "Hits@10"
+  ],
+  "aggregation_rules": "average training and candidate draws within query, then micro mean",
+  "bootstrap_rule": "1000 relation/entity-pair cluster draws, seed 20261110, percentile 95% CI",
+  "confirmatory_family": "H3 effect size and conditional interval only; no sign-flip p-value",
+  "approved_by_team": false,
+  "approval_identity": "pending",
+  "status": "awaiting_team_approval",
+  "prepared_at_utc": "2026-12-01T20:02:15.141360+00:00"
+}

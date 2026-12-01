@@ -26,6 +26,12 @@ The completed series used nine T4 jobs of 50,000 updates followed by one shared 
 4. In one evaluation session set `MODE = "score"`. Set `SCORE_INPUTS` to all nine private training transfers and `MATCHED_MASK_PATH` to the previous audit's verified `keys.npy`. The SHA-256 is `49dd1b6abd48b438c9949f64a62b42593ceb17a4f719688c3b401d1449b611a8`. This precomputed filter is supplied only to the candidate builder. The evaluator verifies the dataset, weights, selection history, batch streams and query/candidate fingerprints.
 5. Download the score ZIP and the three raw candidate arrays from the retained output. Keep all ZIPs, candidate files, per-query evidence, logs and weights locally under the project results directory. Publish compact aggregates only. Read `summary.json` for paired differences and uncertainty, `per_seed.csv` and `model_metrics.csv` for the nine models and draws, and `coverage.csv` for omissions by relation, direction, frequency and reverse-edge stratum.
 
+## Held-out release
+
+The [pending protocol](../configs/protocol.pending.json) binds the reviewed evaluator, nine checkpoint hashes, runtime, typed data identity, training-frequency boundaries and H3 analysis. The synthetic tests exercise the final scoring path. The real test split remains unopened for scoring.
+
+After explicit team approval, reproduce the lock from the same validation ZIP at the evaluator revision recorded in the pending file. Supply the approving team member's identity to `scripts/prepare_test_lock.py SCORE_TRANSFER.zip protocol.lock.json --approved-by NAME`. Compare the result with the pending record before release. Build the private Kaggle notebook using `python scripts/build_locked_notebook.py protocol.lock.json C3_locked.ipynb --lock-sha256 DIGEST`, with the digest printed by the lock command. Use the existing private validation input and the frozen T4 environment. Retain one recorded attempt, its transfer and the separate matched candidate arrays. Review any interrupted attempt before starting another session.
+
 ## Historical baseline data and outputs
 
 The November pilot notebooks, sample sizes and tuning decisions are documented in [pilot history](pilot_history.md). The six-page full-validation report uses the December tables.

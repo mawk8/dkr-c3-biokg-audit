@@ -4,7 +4,7 @@
 
 All nine training jobs completed. The full validation score transfer covers 325,772 queries, all with a full matched pool. An independent rank audit reproduced the paired MRR gap of +0.3709 [0.3690, 0.3729] from 36 per-query score files. The scoring session through export took 38 min 51 s. [Read the current report](Full_Validation_Report.pdf) · [Inspect the audit](../results/full_validation/verified_summary.json)
 
-The next milestone is team approval of the held-out protocol, followed by one recorded test evaluation. A validation result can already be defended using the [eight-minute outline](defense_ru.md). The schedule and budgets below record the original decision.
+The next milestone is team approval of the [prepared held-out protocol](../configs/protocol.pending.json), followed by one recorded test evaluation. Its evaluator was checked on synthetic queries with ties, invalid negatives, complete and empty matched cohorts. A validation result can already be defended using the [eight-minute outline](defense_ru.md). The schedule and budgets below record the original decision.
 
 **The common horizon is 50,000 updates.** On December 1 the account holder reported **24 h 24 min free out of 30 h** after the TransE probe. Nine T4 training jobs and one shared full-validation job are forecast to occupy 6.192 GPU-hours. The exact reservation is 7.431 hours with 20% headroom. Training requires separate authorization. [Recorded decision](../configs/validation_decision.json)
 

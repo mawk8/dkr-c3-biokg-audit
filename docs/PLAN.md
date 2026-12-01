@@ -1,19 +1,25 @@
-# Plan to the final evaluation
+# December 1 decision and path to submission
 
-**November 30 · Planning allowance: approximately 20 remaining Kaggle GPU-hours.** The two 5,000-update pilots are complete. On 204 validation queries with matched candidates, the ComplEx-minus-HeadBlind difference was +0.0302 MRR (95% cluster-bootstrap interval −0.0225 to +0.0827). The estimate covers one training seed. [Pilot results](../results/h3_pilot_5000/summary.json)
+**The common horizon is 50,000 updates.** On December 1 the account holder reported **24 h 24 min free out of 30 h** after the TransE probe. Nine T4 training jobs and one shared full-validation job are forecast to occupy 6.192 GPU-hours. The exact reservation is 7.431 hours with 20% headroom. Training requires separate authorization. [Recorded decision](../configs/validation_decision.json)
 
-| Stage | Action | Evidence needed to advance |
-|---|---|---|
-| 1. Measure the remaining costs | Run one TransE probe on a free Kaggle T4: 550 updates, dimension 400, batch 512, 64 negatives, seed 101. Score official validation candidates and export the run. | ZIP with 550 completed updates, update timings, peak memory, validation duration, total session and archive-write timings. |
-| 2. Fix the main recipe | Forecast training, scheduled validation, candidate generation, checkpoint I/O, export and final scoring. Use the remaining quota **after** the probe. | Choose the largest common horizon among 10k, 25k and 50k for which 1.2 × forecast fits. Record the model set, learning rate, batch size, selection rule, environment and hardware before the main runs. |
-| 3. Run the validation matrix | Train ComplEx and HeadBlind at seeds 101, 202 and 303; include TransE at the same seeds for the full project. Use the same budget and verify paired batch hashes. | Six H3 exports, nine learned-model exports for the full matrix. Report per-seed metrics, matched coverage, paired differences and intervals on full validation. |
-| 4. Lock and score | Finish the held-out evaluation entry point, verify it on synthetic data and record the locked configuration. Score the test split once. | Frozen code/configuration and test results on identical queries and candidates. |
-| 5. Submit | Refresh the report and README, verify the main table from a clean checkout and prepare the eight-minute talk. | Every reported value traces to an export; limitations, external sources and AI use are documented. |
+| Steps per job | Nine update loops only, GPU-h | Nine training sessions | Shared scoring session | Total open GPU-h | Required quota, rounded up |
+|---:|---:|---:|---:|---:|---:|
+| 10,000 | 0.637 | 1.778 | 1.567 | 3.345 | 4.02 |
+| 25,000 | 1.592 | 2.846 | 1.567 | 4.413 | 5.30 |
+| **50,000** | **3.184** | **4.625** | **1.567** | **6.192** | **7.44** |
 
-### Run the probe
+The completed TransE T4 probe ran 550 updates. Its steady-state p90 after 50 warm-up updates was 24.87 ms. Evaluation on 15,536 queries took 2.28 s, ZIP creation 36.53 s and notebook start through export 5 min 24 s. The forecast charges CPU work while the GPU session is open, five official validations per job, checkpoint writes, one shared candidate build, up to 36 full scoring passes, paired analysis, file export and a start/finish allowance for each session. The full series has yet to run. [Measurements, assumptions and disk estimates](../results/compute_budget/README.md)
 
-Generate the standalone notebook with `python scripts/build_compute_probe.py Compute_TransE_T4_550.ipynb`. Import it into Kaggle, enable a free GPU and Internet, run all cells, and download the printed results ZIP. The first 50 updates are warm-up; use the remaining 500 step durations in the final training checkpoint to estimate steady-state p90. The notebook also records evaluation time with per-query output and archive creation time. This run measures cost; it is separate from the three-seed accuracy comparison.
+## Frozen validation recipe
 
-### Current budget evidence
+Run ComplEx, HeadBlind and TransE at each of 101, 202 and 303 with 400 real dimensions, batch 512, 64 negatives and LR 0.001. Each model sees 25.6 million sampled positive rows per seed. Select the earliest highest official micro-MRR at 10k, 20k, 30k, 40k or 50k on the same seed-71 validation subset. Retain last and selected weights. Ten train batches for each seed were replayed locally before training. Seed 101 exactly reproduced the archived hashes of all three T4 models. [Reference batch hashes](../results/compute_budget/batch_streams.json)
 
-Using measured T4 step p90 for ComplEx and HeadBlind, the six H3 training loops alone cost an estimated **0.43 / 1.07 / 2.15 GPU-hours** at **10k / 25k / 50k** updates. These estimates exclude TransE, evaluation, data loading and file handling. Estimate scoring separately from the number of queries × candidate protocols × checkpoints; include CPU preparation in GPU quota whenever it keeps the GPU session open. Check scratch disk for raw and archived weights. Record actual free quota and disk before starting each batch of runs. [Training measurements](../results/h3_pilot_5000/official_selection.json) · [Candidate preparation benchmark](../results/h3_pilot/candidate_preparation_timing.json)
+Score both directions of all 162,886 validation triples. Build one type-compatible pool per eligible query and reuse three draws of 500 candidates (seeds 311, 312 and 313). Compare official outcomes on both the full set and the matched cohort. The primary result is ComplEx minus HeadBlind, averaged within query across training seeds and candidate draws, with a paired 1,000-replicate cluster-bootstrap interval. Report per-seed differences, coverage by stratum and TransE scores. A zero-crossing interval is a valid result. [Series instructions](reproduction.md#december-validation-series)
+
+## Deadline and remaining work
+
+- **December 1, after authorization.** Complete the nine training jobs and the separate shared evaluation. Compare actual session times with the forecast and preserve the raw outputs.
+- **December 2.** Verify coverage, pairing, per-seed effects, uncertainty and the proposal's frequency and reverse-edge analyses. Validate the separate held-out evaluator on synthetic input, freeze settings and code, then score the held-out split once with authorization. These activities and the final evaluation require their own time allocation.
+- **Before noon Moscow time on December 3** (working interpretation of the deadline). Regenerate tables and figures, state limitations and outstanding proposal items, list external code and AI use, and rehearse the eight-minute defense. If results arrive late, report their actual evaluation stage.
+
+The proposal scheduled the three-seed comparison by November 12 and the final week for writing. The project is behind that timetable. Full validation is on the critical path. H1 and H2 are descriptive under the current specification. The extra ComplEx frequency-weighting ablation is deferred. The earlier seed-101 matched pilot gave +0.0302 MRR with a 95% interval of [−0.0225, +0.0827]. [Proposal](archive/proposal.pdf) · [Pilot](../results/h3_pilot_5000/summary.json)

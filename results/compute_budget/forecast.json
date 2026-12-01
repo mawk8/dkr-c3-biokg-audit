@@ -1,0 +1,184 @@
+{
+  "scope": "Full validation only, 9 separate training sessions and 1 shared scoring session on T4",
+  "quota_hours": 24.4,
+  "reserve_multiplier": 1.2,
+  "selected_steps": 50000,
+  "training_seeds": [
+    101,
+    202,
+    303
+  ],
+  "training_dimension_real": 400,
+  "training_batch_size": 512,
+  "negatives_per_update_positive": 64,
+  "training_learning_rate": 0.001,
+  "step_p90_seconds_by_model": {
+    "head_blind": 0.020937361900018915,
+    "complex": 0.030609291600001143,
+    "transe": 0.02486819000003493
+  },
+  "shared_score_session_seconds_by_component": {
+    "startup_and_data_preparation": 265,
+    "open_session_start_and_finish_allowance": 120,
+    "shared_matched_candidate_preparation": 1409.1390407508136,
+    "full_validation_with_per_query_output": 3443.0748737890362,
+    "portable_checkpoint_load_and_paired_analysis": 180,
+    "score_export": 225
+  },
+  "full_validation_queries": 325772,
+  "candidate_seeds": [
+    311,
+    312,
+    313
+  ],
+  "min_disk_free_bytes": {
+    "training_session": 12000000000,
+    "scoring_session": 22000000000
+  },
+  "scenarios": [
+    {
+      "steps": 10000,
+      "step_only_gpu_hours": 0.6367903625004582,
+      "selection_steps": [
+        2000,
+        4000,
+        6000,
+        8000,
+        10000
+      ],
+      "per_train_session_seconds_by_component": {
+        "head_blind": {
+          "startup_and_data_preparation": 265,
+          "open_session_start_and_finish_allowance": 120,
+          "scheduled_selection": 22.805491110000276,
+          "full_checkpoint_writes": 9.0,
+          "portable_best_write": 2,
+          "compact_export": 7.65,
+          "timed_update_window": 209.37361900018914,
+          "host_sampling_and_step_bookkeeping": 30.0
+        },
+        "complex": {
+          "startup_and_data_preparation": 265,
+          "open_session_start_and_finish_allowance": 120,
+          "scheduled_selection": 22.805491110000276,
+          "full_checkpoint_writes": 9.0,
+          "portable_best_write": 2,
+          "compact_export": 7.65,
+          "timed_update_window": 306.0929160000114,
+          "host_sampling_and_step_bookkeeping": 30.0
+        },
+        "transe": {
+          "startup_and_data_preparation": 265,
+          "open_session_start_and_finish_allowance": 120,
+          "scheduled_selection": 22.805491110000276,
+          "full_checkpoint_writes": 9.0,
+          "portable_best_write": 2,
+          "compact_export": 7.65,
+          "timed_update_window": 248.6819000003493,
+          "host_sampling_and_step_bookkeeping": 30.0
+        }
+      },
+      "all_train_session_seconds": 6400.5447249916515,
+      "shared_score_session_seconds": 5642.21391453985,
+      "total_open_gpu_hours": 3.345210733203195,
+      "min_quota_hours": 4.014252879843833,
+      "min_quota_hours_rounded_up": 4.02
+    },
+    {
+      "steps": 25000,
+      "step_only_gpu_hours": 1.5919759062511454,
+      "selection_steps": [
+        5000,
+        10000,
+        15000,
+        20000,
+        25000
+      ],
+      "per_train_session_seconds_by_component": {
+        "head_blind": {
+          "startup_and_data_preparation": 265,
+          "open_session_start_and_finish_allowance": 120,
+          "scheduled_selection": 22.805491110000276,
+          "full_checkpoint_writes": 9.0,
+          "portable_best_write": 2,
+          "compact_export": 7.65,
+          "timed_update_window": 523.4340475004728,
+          "host_sampling_and_step_bookkeeping": 75.0
+        },
+        "complex": {
+          "startup_and_data_preparation": 265,
+          "open_session_start_and_finish_allowance": 120,
+          "scheduled_selection": 22.805491110000276,
+          "full_checkpoint_writes": 9.0,
+          "portable_best_write": 2,
+          "compact_export": 7.65,
+          "timed_update_window": 765.2322900000286,
+          "host_sampling_and_step_bookkeeping": 75.0
+        },
+        "transe": {
+          "startup_and_data_preparation": 265,
+          "open_session_start_and_finish_allowance": 120,
+          "scheduled_selection": 22.805491110000276,
+          "full_checkpoint_writes": 9.0,
+          "portable_best_write": 2,
+          "compact_export": 7.65,
+          "timed_update_window": 621.7047500008732,
+          "host_sampling_and_step_bookkeeping": 75.0
+        }
+      },
+      "all_train_session_seconds": 10244.212682494128,
+      "shared_score_session_seconds": 5642.21391453985,
+      "total_open_gpu_hours": 4.412896276953882,
+      "min_quota_hours": 5.295475532344658,
+      "min_quota_hours_rounded_up": 5.3
+    },
+    {
+      "steps": 50000,
+      "step_only_gpu_hours": 3.1839518125022908,
+      "selection_steps": [
+        10000,
+        20000,
+        30000,
+        40000,
+        50000
+      ],
+      "per_train_session_seconds_by_component": {
+        "head_blind": {
+          "startup_and_data_preparation": 265,
+          "open_session_start_and_finish_allowance": 120,
+          "scheduled_selection": 22.805491110000276,
+          "full_checkpoint_writes": 9.0,
+          "portable_best_write": 2,
+          "compact_export": 7.65,
+          "timed_update_window": 1046.8680950009457,
+          "host_sampling_and_step_bookkeeping": 150.0
+        },
+        "complex": {
+          "startup_and_data_preparation": 265,
+          "open_session_start_and_finish_allowance": 120,
+          "scheduled_selection": 22.805491110000276,
+          "full_checkpoint_writes": 9.0,
+          "portable_best_write": 2,
+          "compact_export": 7.65,
+          "timed_update_window": 1530.4645800000571,
+          "host_sampling_and_step_bookkeeping": 150.0
+        },
+        "transe": {
+          "startup_and_data_preparation": 265,
+          "open_session_start_and_finish_allowance": 120,
+          "scheduled_selection": 22.805491110000276,
+          "full_checkpoint_writes": 9.0,
+          "portable_best_write": 2,
+          "compact_export": 7.65,
+          "timed_update_window": 1243.4095000017464,
+          "host_sampling_and_step_bookkeeping": 150.0
+        }
+      },
+      "all_train_session_seconds": 16650.32594499825,
+      "shared_score_session_seconds": 5642.21391453985,
+      "total_open_gpu_hours": 6.192372183205028,
+      "min_quota_hours": 7.430846619846033,
+      "min_quota_hours_rounded_up": 7.44
+    }
+  ]
+}

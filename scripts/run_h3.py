@@ -236,13 +236,21 @@ def main(argv=None):
         "training_seeds": train_seeds,
     }, "h3_validation")
     print(f"{stage} -> {run}", flush=True)
-    mask, cohort = prepare_cohort(run, data, stats, rows, load_test_positive_keys(data))
+    keys = load_test_positive_keys(data)
+    score_grid(run, data, stats, rows, keys, data.get("test_positive_mask_provenance"), exports,
+               metadata, train_seeds, MODELS, gates, stage, args.device, start)
+
+
+def score_grid(run, data, stats, rows, keys, mask_provenance, exports, metadata, train_seeds,
+               models, gates, stage, device, start):
+    """Score selected models on shared files, then pair ComplEx and HeadBlind within query."""
+    mask, cohort = prepare_cohort(run, data, stats, rows, keys)
     arrays = {seed: np.load(run / f"candidates_{seed}.npy", mmap_mode="r", allow_pickle=False)
               for seed in CANDIDATE_SEEDS}
     fingerprints = {}
     save_json(run / "provenance.json", {
         "metric_gates": gates, "checkpoints": metadata,
-        "test_positive_mask": data.get("test_positive_mask_provenance"),
+        "test_positive_mask": mask_provenance,
         "candidate_files": {str(seed): _sha256(run / f"candidates_{seed}.npy") for seed in CANDIDATE_SEEDS},
         "validation_rows_sha256": _sha256(run / "validation_rows.npy"),
         "matched_query_mask_sha256": _sha256(run / "matched_query_mask.npy"),
@@ -251,17 +259,18 @@ def main(argv=None):
     matched_index = full_index[mask.reshape(-1)]
     matched_seeds = CANDIDATE_SEEDS if len(matched_index) else ()
     result_rows = []
+    model_rows = []
     matched_deltas = np.zeros(len(matched_index))
     official_deltas = np.zeros(len(matched_index))
     clusters = None
     paired_path = run / "paired_per_query.csv"
     for train_seed in train_seeds:
         score_dir = run / f"seed_{train_seed}"
-        for name in MODELS:
+        for name in models:
             path = exports[name, train_seed]
             if _sha256(path) != metadata[f"{name}/{train_seed}"]["file_sha256"]:
                 raise ValueError("Scoring checkpoint changed during the run")
-            model, _ = restore_scoring_checkpoint(path, data, device=args.device)
+            model, _ = restore_scoring_checkpoint(path, data, device=device)
             for candidate_seed in (None, *matched_seeds):
                 candidates = None if candidate_seed is None else {
                     "head_neg": arrays[candidate_seed][0], "tail_neg": arrays[candidate_seed][1],
@@ -276,6 +285,20 @@ def main(argv=None):
                 fingerprint = (result["validation_rows_sha256"], result["candidate_sha256"])
                 if fingerprint != fingerprints.setdefault(suffix, fingerprint):
                     raise ValueError("Scorers did not see identical validation rows and candidate arrays")
+                expected = full_index if candidates is None else matched_index
+                if result["n_queries"] != len(expected):
+                    raise ValueError("Scoring did not cover the expected queries")
+                model_rows.append({k: result[k] for k in (
+                    "model", "training_seed", "protocol", "n_queries", "mrr", "hits1", "hits3", "hits10"
+                )} | {"candidate_seed": candidate_seed, "cohort": "full" if candidates is None else "matched"})
+                if candidates is None and len(matched_index):
+                    table = pd.read_csv(score_dir / name / suffix / "per_query.csv", usecols=KEY + list(METRICS))
+                    table = table.set_index(KEY)
+                    if not table.index.equals(full_index):
+                        raise ValueError("Official per-query output disagrees with the full cohort")
+                    common = table.loc[matched_index].mean().rename({"rr": "mrr"})
+                    model_rows.append(model_rows[-1] | common.to_dict() |
+                                      {"n_queries": len(matched_index), "cohort": "matched"})
             del model
 
         a, b = pair_files(score_dir, "official", full_index)
@@ -303,6 +326,7 @@ def main(argv=None):
             result_rows.append(metric_row(a, b, RANK_POOL_PROTOCOL, train_seed, seed))
     per_seed = pd.DataFrame(result_rows)
     per_seed.to_csv(run / "per_seed.csv", index=False)
+    pd.DataFrame(model_rows).to_csv(run / "model_metrics.csv", index=False)
     matched = per_seed[per_seed["protocol"] == RANK_POOL_PROTOCOL]
     train_means = matched.groupby("training_seed")["delta_rr"].mean()
     candidate_means = matched.groupby("candidate_seed")["delta_rr"].mean()

@@ -2,6 +2,16 @@
 
 Run repository commands from the root. The [README](../README.md#reproduce-the-baseline-results) gives the installation, tests, and baseline commands.
 
+## December validation series
+
+The approved compute **recipe** uses nine T4 jobs of 50,000 updates followed by one shared validation job. The account holder reported 24.4 hours available before training. The notebook starts disabled. Use it after authorization for the series. [Decision](../configs/validation_decision.json) · [Budget](../results/compute_budget/README.md)
+
+1. Open the [December validation notebook](../notebooks/C3_Kaggle_Validation_Series.ipynb). To rebuild it into a new file, run `python scripts/build_validation_series.py C3_validation_copy.ipynb`. The decision can be reproduced offline with `python scripts/forecast_budget.py --quota-hours 24.4`.
+2. Prepare the trusted public train/valid Kaggle input or enable the notebook's explicit dataset download. Use T4 and the same notebook revision throughout. Save each job as a private notebook version so outputs remain available once the session ends. The forecast assumes at least 12 decimal GB of scratch space per training session and 22 GB for scoring.
+3. For each training session choose `MODE = "train"` and one `TRAIN_JOB_INDEX` from 0 to 8. For each seed (101, 202, 303), the jobs run in the order ComplEx, HeadBlind, TransE. Preserve the initial quota setting for the whole series. Save the printed transfer ZIP and the raw training directory with best/last states from each output. Use the recorded session times to check the remaining forecast.
+4. In one evaluation session set `MODE = "score"`. Set `SCORE_INPUTS` to all nine private training transfers and `MATCHED_MASK_PATH` to the previous audit's verified `keys.npy`. The SHA-256 is `49dd1b6abd48b438c9949f64a62b42593ceb17a4f719688c3b401d1449b611a8`. This precomputed filter is supplied only to the candidate builder. The evaluator verifies the dataset, weights, selection history, batch streams and query/candidate fingerprints.
+5. Download the score ZIP and the three raw candidate arrays from the retained output. Keep all ZIPs, candidate files, per-query evidence, logs and weights locally under the project results directory. Publish compact aggregates only. Read `summary.json` for paired differences and uncertainty, `per_seed.csv` and `model_metrics.csv` for the nine models and draws, and `coverage.csv` for omissions by relation, direction, frequency and reverse-edge stratum.
+
 ## Data and outputs
 
 The baseline command downloads ogbl-biokg. To reuse a trusted local OGB copy, replace `--download` with `--input-dir PATH`. The selected folder (or its `biokg/` or `ogbl_biokg/` subfolder) must contain `train.pt` and `valid.pt` under `split/random/`, along with `test.pt` there when using test-positive filtering. The original split files use pickle. The standalone baseline and H3 commands use test positives solely to filter known positives from generated candidates. The baseline command supports a train/valid-only filtering ablation through `--no-test-filter`.
@@ -47,8 +57,8 @@ Use `scripts/run_h3.py --full-validation` with six `--checkpoint PATH` arguments
 
 At batch size 256, 500 updates draw 128,000 positive examples with replacement, about 2.7% of the number of training triples. On the same validation queries, HeadBlind MRR rose from 0.2851 at update 250 to 0.3606 at 500. ComplEx rose from 0.0147 to 0.0154. Its 11 logged minibatch losses ranged from 0.69235 to 0.69381, around the zero-logit reference of ln(2). Each loss describes a different minibatch. A fixed two-pair synthetic check put all four positive answers first and reduced ComplEx loss from 0.6950 to 0.0027. This checks scores, gradients and optimizer updates in a tiny controlled case. [Diagnostics](../results/h3_pilot/learning_diagnostics.json)
 
-Both 5,000-update budget pilots completed with dimension 400, batch 512, seed 101 and learning rate 0.001. Official selection histories and matched pilot results are in the [budget comparison](../results/h3_pilot_5000). The next measurement is TransE training and evaluation cost on the target GPU. [Current plan and probe instructions](PLAN.md)
+Both 5,000-update budget pilots completed with dimension 400, batch 512, seed 101 and learning rate 0.001. Official selection histories and matched pilot results are in the [budget comparison](../results/h3_pilot_5000). The subsequent TransE T4 probe is complete. [Current plan](PLAN.md)
 
-Use the measured step p90, validation time, candidate generation, disk usage and checkpoint/export time to forecast a common main horizon with 20% headroom. A six-run grid addresses the paired H3 comparison. The wider project also includes TransE, which needs its own budget. Freeze the selection rule, environment, common training inputs and final-test protocol before scoring the test split.
+The December forecast includes all nine runs, shared candidate preparation, full validation and export. The held-out evaluation has its own later freeze and authorization.
 
 One local CPU measurement prepared all 2,000 stratified validation queries in 5.006 seconds after loading the cache, constructing train statistics and loading the positive filter. This measures candidate generation only. [Timing and environment](../results/h3_pilot/candidate_preparation_timing.json)

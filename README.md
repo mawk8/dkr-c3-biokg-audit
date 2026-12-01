@@ -8,6 +8,8 @@ For a missing drug–side-effect link, a frequency baseline gives commonly recor
 
 ## How candidate choice affects the baseline
 
+**December 1 update.** The pre-training decision fixes 50,000 updates for each of nine T4 runs. The full validation series is forecast to take 6.19 GPU-hours against 24.4 available. [Decision and deadlines](docs/PLAN.md) · [Reproduce the validation series](docs/reproduction.md#december-validation-series)
+
 The audit sampled up to 20 validation triples per relation (963 triples). Each triple supplies two queries, one for the missing head and one for the missing tail. Each query ranks the correct entity alongside 500 type-compatible alternatives. MRR averages the reciprocal rank of the answer. First place contributes 1 and second place contributes ½. Hits@10 is the fraction of answers ranked in the first ten positions.
 
 | Scorer | Official MRR | Official Hits@10 | Nearest-frequency MRR | Nearest-frequency Hits@10 |

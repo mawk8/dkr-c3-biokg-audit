@@ -4,7 +4,7 @@
 
 Does knowing one endpoint of a link help predict the other when the alternatives occur about as often as the answer? On **325,772 validation queries**, ComplEx ranked the answer higher on average than HeadBlind. Their paired difference was **+0.3709 MRR** with a 95% cluster-bootstrap interval of **[+0.3690, +0.3729]**. All nine trainings reached 50,000 updates. Held-out test evaluation is pending.
 
-[Read the six-page report](docs/Full_Validation_Report.pdf) · [Inspect the audited numbers](results/full_validation/verified_summary.json) · [Reproduce the analysis](docs/reproduction.md)
+[Course paper in NeurIPS style (validation draft)](docs/neurips/C3_BioKG_NeurIPS_Validation.pdf) · [Detailed validation report](docs/Full_Validation_Report.pdf) · [Inspect the audited numbers](results/full_validation/verified_summary.json) · [Reproduce the analysis](docs/reproduction.md)
 
 <a id="compare-complex-and-headblind-directly-h3"></a>
 

@@ -13,7 +13,7 @@
 \maketitle
 
 \begin{abstract}
-Can knowing one endpoint improve biomedical link ranking when alternatives have similar training frequencies? We compare ComplEx, HeadBlind (a learned endpoint-blind scorer), and TransE on \texttt{ogbl-biokg}. All scorers rank the same 500 typed alternatives per query in the official and frequency-matched evaluations. On 325,740 held-out test queries, frequency matching reduced the count prior's mean reciprocal rank (MRR) from 0.3381 to 0.1167. ComplEx exceeded HeadBlind by 0.3711 matched MRR (conditional 95\% cluster-bootstrap interval [0.3690, 0.3730]), close to the validation difference of 0.3709. The models differ in scoring function as well as endpoint access, and the matched pool retains residual frequency imbalance.
+Can knowing one endpoint improve biomedical link ranking when alternatives have similar training frequencies? We compare ComplEx, HeadBlind (a learned endpoint-blind scorer), and TransE on \texttt{ogbl-biokg}. Within each protocol, all scorers rank the same 500 typed alternatives per query. On 325,740 held-out test queries, frequency matching reduced the count prior's mean reciprocal rank (MRR) from 0.3381 to 0.1167. ComplEx exceeded HeadBlind by 0.3711 matched MRR (conditional 95\% cluster-bootstrap interval [0.3690, 0.3730]), close to the validation difference of 0.3709. The models differ in scoring function as well as endpoint access, and the matched pool retains residual frequency imbalance.
 \end{abstract}
 
 \section{Introduction}
@@ -23,7 +23,7 @@ If a side effect is frequently associated with drugs in training, a frequency-ba
 We combine a learned endpoint-blind control, typed frequency-rank matching, and a paired audit across training and candidate seeds. We ran nine training jobs, checked the shared inputs and checkpoint provenance, and verified the paired summaries from saved per-query ranks. The task is benchmark link ranking on recorded associations.
 
 \section{Related work}
-The Open Graph Benchmark provides BioKG, its typed link-prediction task, and a reference evaluator \citep{hu2020,ogbcode}. \citet{mohamed2020} showed that evaluation of knowledge graph embeddings can favor popular entities and relations. We probe a related issue by changing the alternatives for each fixed query and comparing scorers on identical candidate lists. Our endpoint-aware scores follow ComplEx \citep{trouillon2016} and TransE \citep{bordes2013}.
+The Open Graph Benchmark provides BioKG, its typed link-prediction task, and a reference evaluator \citep{hu2020,ogbcode}. \citet{mohamed2020} showed that evaluation of knowledge graph embeddings can favor popular entities and relations. We probe a related issue by changing the alternatives for each fixed query and comparing scorers on identical candidate lists. AutoWeird also scores candidates without the known endpoint. \citet[Table~3]{yang2022} report 0.6755 official BioKG test MRR under their training recipe. Our simpler HeadBlind scores 0.3244. AutoWeird's performance on our matched candidates remains unknown. Our endpoint-aware scores follow ComplEx \citep{trouillon2016} and TransE \citep{bordes2013}.
 
 \section{Methods}
 
@@ -64,7 +64,7 @@ CountPrior & 0.3381 & 0.1163 & 0.3381 & 0.1167\\
 The held-out matched gap was +0.3711 MRR [0.3690, 0.3730]. Training-seed gaps (101, 202, 303) were +0.3720, +0.3681 and +0.3732. Candidate-seed gaps (311, 312, 313) were +0.3712, +0.3710 and +0.3711. The official gap on the same 325,740 queries was +0.3992 [0.3972, 0.4011]. Matched Hits@10 was 0.7183 for ComplEx, 0.4983 for TransE, and 0.1988 for HeadBlind. All queries qualified for matching, and the official candidate audit found no known positives or repeated negatives. The validation matched gap was +0.3709 [0.3690, 0.3729]. The validation audit checked 11,727,792 learned-model midranks and compared input fingerprints across scorer passes.
 
 \paragraph{Frequency and reverse-edge diagnostics (H1 and H2).}
-CountPrior dropped from 0.3381 to 0.1167 MRR on test after matching (Table~\ref{tab:validation}). On validation, 66.5\% of matched alternatives were less frequent than the answer and 11.4\% equally frequent. Across the 84 eligible validation relation-direction cells from 42 relations, Spearman's $\rho$ between training count Gini and official CountPrior MRR was 0.362 (95\% relation-block interval [0.020, 0.638], Figure~\ref{fig:relation}). Exact reverse train edges were absent for all 201,006 applicable validation query directions. Held-out query coverage likewise had no reverse-available stratum. With one comparison stratum empty, the proposed interaction is unestimable.
+CountPrior dropped from 0.3381 to 0.1167 MRR on test after matching (Table~\ref{tab:validation}). On validation, 66.5\% of matched alternatives were less frequent than the answer and 11.4\% equally frequent. Across the 84 eligible validation relation-direction cells from 42 relations, Spearman's $\rho$ between training count Gini and official CountPrior MRR was 0.362 (95\% relation-block interval [0.020, 0.638], Figure~\ref{fig:relation}). The estimate falls below the proposal's anticipated $\rho \geq 0.5$, although the interval includes 0.5. Exact reverse train edges were absent for all 201,006 applicable validation query directions. Held-out query coverage likewise had no reverse-available stratum. With one comparison stratum empty, the proposed interaction is unestimable.
 
 \begin{figure}[t]
 \centering
@@ -93,6 +93,8 @@ High & 249,449 & 0.4150 & 0.1479 & +0.3532 \\
 
 \section{Discussion}
 ComplEx substantially improved matched held-out ranking over HeadBlind in this experiment. The comparison combines access to the known endpoint with a different scoring function, so the magnitude is specific to these models and this training recipe. The matched pool uses the answer's training frequency to define a diagnostic candidate set. Residual count imbalance, unobserved positives among candidates and other graph shortcuts may affect the scores. In particular, the absence of exact reverse edges leaves other paths through the graph unexamined.
+
+The primary analysis gives each test query equal weight. Weighting each relation and prediction direction equally reduces the matched gap from +0.3711 to +0.0839. Pooling both directions within each relation, point estimates favor ComplEx for 20 of 51 relations and HeadBlind for 31. Larger relations therefore drive much of the overall advantage. These per-relation signs are descriptive. The proposed ablation of frequency-based training weights remains future work.
 
 Validation also determined the checkpoints. The interval describes query-cluster variation conditional on the fitted models and candidate draws. Shared entities across clusters can induce further dependence. High-frequency answers dominate the pooled estimate, while the positive matched gap spans all four descriptive bins (Table~\ref{tab:frequency}).
 
@@ -129,5 +131,9 @@ Th\'eo Trouillon, Johannes Welbl, Sebastian Riedel, \'Eric Gaussier, and Guillau
 \href{https://proceedings.mlr.press/v48/trouillon16.html}{Complex embeddings for simple link prediction}.
 In \textit{Proceedings of the 33rd International Conference on Machine Learning},
 PMLR 48, pp. 2071--2080, 2016.
+\bibitem[Yang et~al.(2022)]{yang2022}
+Hansi Yang, Yongqi Zhang, and Quanming Yao.
+\href{https://arxiv.org/abs/2207.11673}{AutoWeird: Weird Translational Scoring Function Identified by Random Search}.
+\textit{arXiv:2207.11673}, 2022.
 \end{thebibliography}
 \end{document}

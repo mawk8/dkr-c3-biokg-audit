@@ -26,6 +26,7 @@ Each query ranks one recorded answer against 500 alternatives of the correct typ
 ## 🔬 What can we conclude?
 
 - **The gap held up on unseen queries.** Matched ComplEx minus HeadBlind was +0.3709 on validation and +0.3711 on test. Held-out training-seed gaps were +0.3720, +0.3681 and +0.3732. The interval describes query-cluster variation for the selected weights and candidate draws. [Paired test results](results/locked_test/verified_summary.json) · [Validation audit](results/full_validation/verified_summary.json)
+- **The advantage varies by relation.** With equal weight per relation and prediction direction, the matched gap is +0.0839. Pooling both directions, the point estimates favor ComplEx for 20 of 51 relations and HeadBlind for 31. [Relation-level differences](results/locked_test/delta_by_stratum.csv)
 - **Popularity still matters.** The simple count prior fell from 0.3381 to 0.1167 MRR on test. Matching uses proximity in frequency rank, which can leave sizeable count differences. The two learned scorers also differ in their scoring functions, so the gap does not isolate a causal effect of endpoint access.
 - **The reverse-edge comparison had an empty group.** Zero of 201,028 applicable held-out query directions had the exact reversed answer triple in training. Other paths through the graph remain possible. [Coverage by stratum](results/locked_test/coverage.csv)
 

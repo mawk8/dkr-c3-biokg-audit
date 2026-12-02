@@ -13,7 +13,7 @@
 \maketitle
 
 \begin{abstract}
-A link predictor can rank a biomedical entity highly because it is common for a given relation, even if the other endpoint is uninformative. We audit this shortcut on the full \texttt{ogbl-biokg} validation split. We compare ComplEx with HeadBlind, a learned scorer that sees the relation, prediction direction and candidate, and use TransE as a second endpoint-aware model. Each scorer ranks the same 500 typed alternatives under the official and frequency-matched protocols. Matching reduced the count prior's mean reciprocal rank (MRR) from 0.3381 to 0.1163. ComplEx still exceeded HeadBlind by 0.3709 MRR on the matched protocol over all 325,772 queries (conditional 95\% cluster-bootstrap interval [0.3690, 0.3729]). The architectures differ and the candidates retain some frequency imbalance. This is validation evidence for a model comparison under a controlled candidate construction.
+Can knowing one endpoint improve biomedical link ranking when alternatives have similar training frequencies? We compare ComplEx, HeadBlind (a learned endpoint-blind scorer), and TransE on \texttt{ogbl-biokg}. All scorers rank the same 500 typed alternatives per query in the official and frequency-matched evaluations. On 325,740 held-out test queries, frequency matching reduced the count prior's mean reciprocal rank (MRR) from 0.3381 to 0.1167. ComplEx exceeded HeadBlind by 0.3711 matched MRR (conditional 95\% cluster-bootstrap interval [0.3690, 0.3730]), close to the validation difference of 0.3709. The models differ in scoring function as well as endpoint access, and the matched pool retains residual frequency imbalance.
 \end{abstract}
 
 \section{Introduction}
@@ -28,7 +28,7 @@ The Open Graph Benchmark provides BioKG, its typed link-prediction task, and a r
 \section{Methods}
 
 \paragraph{Data and candidate protocols.}
-BioKG contains 93,773 entities across five types and 51 directed relation types. The training split has 4,762,678 rows. We take each of the 162,886 validation triples twice, hiding the head and the tail in turn. Both protocols rank one recorded answer among 501 entities. The official protocol uses the 500 supplied typed negatives. The matched protocol starts from the appropriate entity type and removes the answer and all known positive completions. Training and validation positives and a precomputed held-out-positive mask enter this filter; the mask is confined to evaluation. The trainer uses training data for sampling and fitting and validation for checkpoint selection.
+BioKG contains 93,773 entities across five types and 51 directed relation types. The training split has 4,762,678 rows. The 162,886 validation triples and 162,870 held-out triples each yield a head and tail query. Both protocols rank one recorded answer among 501 entities. The official protocol uses the 500 supplied typed negatives. The matched protocol starts from the appropriate entity type and removes the answer and all known positive completions. Training and validation positives and a precomputed held-out-positive mask enter this filter; the mask is confined to evaluation. The trainer uses training data for sampling and fitting and validation for checkpoint selection.
 
 Within each relation and prediction direction we count training occurrences of each candidate, including zero counts, and assign tied midranks in its type universe. For each query we take the 1,000 eligible candidates with the smallest absolute distance to the answer's frequency rank, breaking ties deterministically with pool seed 911. Seeds 311, 312 and 313 each draw 500 without replacement from this pool. Queries with fewer than 1,000 eligible candidates are excluded from the primary cohort. We compute the official score on that same cohort and report its coverage.
 
@@ -38,32 +38,33 @@ CountPrior scores a candidate by its training count within relation and predicti
 All three learned models used one shared training recipe on Kaggle T4: 50,000 updates per model and seed (101, 202, 303), 400 real scalars per entity embedding (200 complex components for ComplEx), batches of 512, 64 typed negatives per query, balanced logistic loss, and Adam at learning rate 0.001. Head and tail corruption alternate by batch. We checked shared input fingerprints for the first ten batches per seed. We scored the checkpoints on a fixed set of 15,536 validation queries with official candidates every 10,000 updates and selected the earliest maximizer of micro-MRR on that set.
 
 \paragraph{Metrics and uncertainty.}
-The answer's rank is $1+g+e/2$, where $g$ and $e$ count alternatives with strictly higher and equal scores. We checked ties against the OGB evaluator and verified the typed IDs. MRR averages reciprocal rank (RR) within the included query directions. Hits@$k$ is the fraction with rank at most $k$. We first average paired RR differences over the training seeds and candidate draws within each query, then take their micro mean. The 95\% percentile interval uses 1,000 resamples of relation--entity-pair clusters (seed 20261110); each resample retains both query directions and weights by query count. For same-type relations, the cluster joins reversed orientations of the same pair.
+The answer's rank is $1+g+e/2$, where $g$ and $e$ count alternatives with strictly higher and equal scores. We checked ties against the OGB evaluator and verified the typed IDs. MRR averages reciprocal rank (RR) within the included query directions. Hits@$k$ is the fraction with rank at most $k$. We first average paired RR differences over the training seeds and candidate draws within each query, then take their micro mean. The 95\% percentile interval uses 1,000 resamples of relation--entity-pair clusters (seed 20261110); each resample retains both query directions and weights by query count. For same-type relations, the cluster joins reversed orientations of the same pair. We froze the nine selected weights, code, data fingerprints, runtime, and analysis rules before a single held-out scoring run. H3 is reported as an effect size and conditional interval. H1 and H2 are descriptive.
 
 \section{Results}
 
 \begin{table}[!b]
 \centering
-\caption{Full validation MRR and Hits@10. Learned models average three training seeds. Matched scores also average three draws. Both protocols include all 325,772 query directions.}
+\caption{Validation and locked held-out test MRR. Learned model values average three training seeds, and matched values average three candidate draws. Both evaluation protocols cover all query directions within each split.}
 \label{tab:validation}
 \begin{tabular}{lrrrr}
 \toprule
-& \multicolumn{2}{c}{Official} & \multicolumn{2}{c}{Frequency-matched}\\
+& \multicolumn{2}{c}{Validation (325,772 queries)} & \multicolumn{2}{c}{Held-out test (325,740 queries)}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Scorer & MRR & Hits@10 & MRR & Hits@10\\
+Scorer & Official & Matched & Official & Matched\\
 \midrule
-ComplEx    & 0.7240 & 0.9089 & 0.4790 & 0.7184\\
-TransE     & 0.4928 & 0.7544 & 0.2657 & 0.4977\\
-HeadBlind  & 0.3245 & 0.5213 & 0.1081 & 0.1982\\
+ComplEx    & 0.7240 & 0.4790 & 0.7236 & 0.4795\\
+TransE     & 0.4928 & 0.2657 & 0.4932 & 0.2654\\
+HeadBlind  & 0.3245 & 0.1081 & 0.3244 & 0.1084\\
+CountPrior & 0.3381 & 0.1163 & 0.3381 & 0.1167\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Endpoint comparison (H3).}
-The primary matched gap was +0.3709 MRR, with conditional 95\% interval [0.3690, 0.3729]. The differences by training seed were +0.3720, +0.3672 and +0.3736. The differences by candidate seed were +0.3710, +0.3708 and +0.3710. On the official candidates restricted to the same queries, the gap was +0.3995 [0.3974, 0.4015]. TransE also outscored HeadBlind under both protocols (Table~\ref{tab:validation}). The rank audit checked 11,727,792 learned-model midranks and compared per-pass fingerprints to verify common query and candidate streams.
+The held-out matched gap was +0.3711 MRR [0.3690, 0.3730]. Training-seed gaps (101, 202, 303) were +0.3720, +0.3681 and +0.3732. Candidate-seed gaps (311, 312, 313) were +0.3712, +0.3710 and +0.3711. The official gap on the same 325,740 queries was +0.3992 [0.3972, 0.4011]. Matched Hits@10 was 0.7183 for ComplEx, 0.4983 for TransE, and 0.1988 for HeadBlind. All queries qualified for matching, and the official candidate audit found no known positives or repeated negatives. The validation matched gap was +0.3709 [0.3690, 0.3729]. The validation audit checked 11,727,792 learned-model midranks and compared input fingerprints across scorer passes.
 
 \paragraph{Frequency and reverse-edge diagnostics (H1 and H2).}
-CountPrior MRR fell from 0.3381 with official candidates to 0.1163 with matched candidates. Among matched alternatives, 66.5\% were less frequent than the answer, 11.4\% equally frequent, and 22.1\% more frequent. Across 84 relation-direction cells from 42 relations (at least 50 clusters per cell), Spearman's $\rho$ between training count Gini and official CountPrior MRR was 0.362 (95\% relation-block interval [0.020, 0.638], Figure~\ref{fig:relation}). This association is descriptive. Exact reverse train edges were absent for all 201,006 applicable query directions. The other 124,766 directions were outside the same-type check. The reverse-availability interaction is therefore unestimable in validation.
+CountPrior dropped from 0.3381 to 0.1167 MRR on test after matching (Table~\ref{tab:validation}). On validation, 66.5\% of matched alternatives were less frequent than the answer and 11.4\% equally frequent. Across the 84 eligible validation relation-direction cells from 42 relations, Spearman's $\rho$ between training count Gini and official CountPrior MRR was 0.362 (95\% relation-block interval [0.020, 0.638], Figure~\ref{fig:relation}). Exact reverse train edges were absent for all 201,006 applicable validation query directions. Held-out query coverage likewise had no reverse-available stratum. With one comparison stratum empty, the proposed interaction is unestimable.
 
 \begin{figure}[t]
 \centering
@@ -91,15 +92,15 @@ High & 249,449 & 0.4150 & 0.1479 & +0.3532 \\
 \end{table}
 
 \section{Discussion}
-ComplEx substantially improved matched validation ranking over HeadBlind in this experiment. The comparison combines access to the known endpoint with a different scoring function, so the magnitude is specific to these models and this training recipe. The matched pool uses the answer's training frequency to define a diagnostic candidate set. Residual count imbalance, unobserved positives among candidates and other graph shortcuts may affect the scores. In particular, the absence of exact reverse edges leaves other paths through the graph unexamined.
+ComplEx substantially improved matched held-out ranking over HeadBlind in this experiment. The comparison combines access to the known endpoint with a different scoring function, so the magnitude is specific to these models and this training recipe. The matched pool uses the answer's training frequency to define a diagnostic candidate set. Residual count imbalance, unobserved positives among candidates and other graph shortcuts may affect the scores. In particular, the absence of exact reverse edges leaves other paths through the graph unexamined.
 
 Validation also determined the checkpoints. The interval describes query-cluster variation conditional on the fitted models and candidate draws. Shared entities across clusters can induce further dependence. High-frequency answers dominate the pooled estimate, while the positive matched gap spans all four descriptive bins (Table~\ref{tab:frequency}).
 
 \section{Conclusion}
-Frequency-rank matching reduced the advantage of the count prior, and ComplEx retained a large paired advantage over HeadBlind across all three training seeds. These results characterize full validation under the two candidate protocols. Held-out performance remains pending.
+Frequency-rank matching reduced count-prior performance, and ComplEx retained a large paired advantage over HeadBlind across all three training seeds on held-out queries. The validation result and the single locked test estimate agree closely. The findings characterize ranking of recorded biomedical links under these candidate protocols.
 
 \paragraph{Reproducibility, external code, and AI use.}
-The \href{https://github.com/mawk8/dkr-c3-biokg-audit/tree/f9c1d4f}{project revision} contains the training and evaluation source, Kaggle notebook, pinned CPU requirements, audit scripts, and compact validation aggregates. Run \texttt{python scripts/build\_full\_validation\_report.py} from the repository root to regenerate the main validation summary from the audited tables. We used OGB's dataset and reference evaluator (version 1.3.6) \citep{ogbcode}. The project code implements the cited scoring functions in PyTorch. OpenAI Codex assisted with code, verification, and writing, including drafting this report. The team designed the comparison, ran the Kaggle jobs, and is responsible for verifying and interpreting the results.
+The \href{https://github.com/mawk8/dkr-c3-biokg-audit}{project repository} contains source, pinned requirements, and Kaggle instructions. The held-out record stores the approved protocol, scorer and candidate axes, and per-query doubled midranks. Its summaries can be verified from that record without rescoring queries. We used OGB's dataset and reference evaluator (version 1.3.6) \citep{ogbcode}. The project code implements the cited scoring functions in PyTorch. OpenAI Codex assisted with code, verification, and writing, including drafting this report. The team designed the comparison, ran the Kaggle jobs, and is responsible for verifying and interpreting the results.
 
 \begin{thebibliography}{5}
 \bibitem[Bordes et~al.(2013)]{bordes2013}

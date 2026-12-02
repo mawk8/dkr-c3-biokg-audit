@@ -1,48 +1,52 @@
-# Popularity, Leakage, or Structure?
+# 🧬 Popularity, Leakage, or Structure?
 
-**Team 7 · Biomedical link prediction on ogbl-biokg · Full validation, December 1, 2026**
+**Team 7 · A biomedical link-prediction audit on OGB BioKG**
 
-Does knowing one endpoint of a link help predict the other when the alternatives occur about as often as the answer? On **325,772 validation queries**, ComplEx ranked the answer higher on average than HeadBlind. Their paired difference was **+0.3709 MRR** with a 95% cluster-bootstrap interval of **[+0.3690, +0.3729]**. All nine trainings reached 50,000 updates. Held-out test evaluation is pending.
+When ranking possible side effects of a drug, how much can a model learn just from how often each answer occurs? We compared ComplEx with HeadBlind, which ignores the known endpoint, while holding the queries and candidate lists fixed.
 
-[Course paper in NeurIPS style (validation draft)](docs/neurips/C3_BioKG_NeurIPS_Validation.pdf) · [Detailed validation report](docs/Full_Validation_Report.pdf) · [Inspect the audited numbers](results/full_validation/verified_summary.json) · [Reproduce the analysis](docs/reproduction.md)
+**On the locked test, ComplEx led HeadBlind by +0.3711 MRR** with frequency-matched alternatives (paired 95% cluster-bootstrap interval **[+0.3690, +0.3730]**). All **325,740** query directions qualified. The gap was positive for each of three training seeds.
+
+[📄 Final NeurIPS course paper](docs/neurips/C3_BioKG_Final_Report.pdf) · [📊 Verified results](results/locked_test/verified_summary.json) · [🎤 Eight-minute defense](docs/defense_ru.md) · [🧪 Reproduction guide](docs/reproduction.md)
 
 <a id="compare-complex-and-headblind-directly-h3"></a>
 
-## Full-validation results
+## 📈 What changed when the alternatives were matched?
 
-| Scorer | Official MRR | Frequency-matched MRR |
-|---|---:|---:|
-| ComplEx | 0.7240 | 0.4790 |
-| TransE | 0.4928 | 0.2657 |
-| HeadBlind | 0.3245 | 0.1081 |
-| Training count within relation and role | 0.3381 | 0.1163 |
+![Held-out official and matched MRR by scorer, and paired ComplEx gains across four training-frequency groups](results/locked_test/heldout_overview.png)
 
-Each of 162,886 triples contributes one head and one tail query. Each query ranks the answer against 500 alternatives of the appropriate type. For the matched protocol, three draws came from the 1,000 eligible entities closest in training-frequency rank. All queries qualified. Matching was imperfect: 66.5% of alternatives had lower counts than the answer. The learned-model values average training seeds 101, 202 and 303. The paired interval describes variation across query clusters for these fixed weights and draws. [Model metrics](results/full_validation/model_means.csv) · [Frequency and reverse-edge analysis](results/validation_strata/summary.json)
+| Scorer | Official test MRR | Frequency-matched test MRR |
+|:--|--:|--:|
+| ComplEx | **0.7236** | **0.4795** |
+| TransE | 0.4932 | 0.2654 |
+| HeadBlind | 0.3244 | 0.1084 |
+| CountPrior (training frequency) | 0.3381 | 0.1167 |
 
-![Official and frequency-matched mean reciprocal rank for three trained models](results/full_validation/validation_mrr.png)
+Each query ranks one recorded answer against 500 alternatives of the correct type. The matched protocol draws 500 from the 1,000 eligible entities closest to the answer in training-frequency rank. Numbers in parentheses in the chart are query counts. Learned scores average three training seeds; matched scores also average three candidate draws. [All scorers, Hits and macro-MRR](results/locked_test/metrics_by_draw.csv) · [Frequency groups and directions](results/locked_test/delta_by_stratum.csv)
 
-No exact reverse training edge was available for the answer on any of the 201,006 applicable same-type query directions. This prevents estimation of the proposed reverse-availability interaction. The endpoint-aware comparison measures a difference between two model families. Other graph shortcuts and recording biases remain possible.
+## 🔬 What can we conclude?
 
-## Find what you need
+- **The gap held up on unseen queries.** Matched ComplEx minus HeadBlind was +0.3709 on validation and +0.3711 on test. Held-out training-seed gaps were +0.3720, +0.3681 and +0.3732. The interval describes query-cluster variation for the selected weights and candidate draws. [Paired test results](results/locked_test/verified_summary.json) · [Validation audit](results/full_validation/verified_summary.json)
+- **Popularity still matters.** The simple count prior fell from 0.3381 to 0.1167 MRR on test. Matching uses proximity in frequency rank, which can leave sizeable count differences. The two learned scorers also differ in their scoring functions, so the gap does not isolate a causal effect of endpoint access.
+- **The reverse-edge comparison had an empty group.** Zero of 201,028 applicable held-out query directions had the exact reversed answer triple in training. Other paths through the graph remain possible. [Coverage by stratum](results/locked_test/coverage.csv)
 
-| Task | Start here |
-|---|---|
-| Explain the research question and limitations | [Full validation report](docs/Full_Validation_Report.pdf) · [Eight-minute talk notes in Russian](docs/defense_ru.md) |
-| Check training consistency, per-seed effects and coverage | [Batch fingerprints](results/compute_budget/batch_streams.json) · [Paired differences](results/full_validation/delta_by_draw.csv) · [Coverage](results/full_validation/coverage.csv) |
-| Recreate the nine-run Kaggle experiment | [Validation notebook](notebooks/C3_Kaggle_Validation_Series.ipynb) · [Instructions](docs/reproduction.md#december-validation-series) |
-| Understand the compute decision and next milestone | [Decision and plan](docs/PLAN.md) · [Budget](results/compute_budget/README.md) |
-| Review implementation and checks | [Scorers and evaluation](src/biokg_audit) · [Scripts](scripts) · [Tests](tests) |
-| Trace earlier results or the original proposal | [Pilot history](docs/pilot_history.md) · [Proposal](docs/archive/proposal.pdf) · [Original evidence](evidence) |
+## 🗂 Explore the project
+
+| If you want to… | Open |
+|:--|:--|
+| Read the paper or explain it | [Final PDF](docs/neurips/C3_BioKG_Final_Report.pdf) · [LaTeX source](docs/neurips/main.tex) · [Defense notes in Russian](docs/defense_ru.md) |
+| Check the numbers | [Results index](results/README.md) · [Saved-rank audit](scripts/audit_locked_transfer.py) |
+| Inspect the experiment | [Frozen protocol](configs/protocol.lock.json) · [Training budget](results/compute_budget/README.md) · [Implementation](src/biokg_audit) |
+| Trace the project history | [Validation pilots](docs/pilot_history.md) · [Original proposal](docs/archive/proposal.pdf) |
 
 <a id="reproduce-the-baseline-results"></a>
 
-## Rebuild the report
+## 🛠 Rebuild the graphics and run the checks
 
-From a clean checkout with the repository dependencies installed, the report uses the compact tables already in Git.
+From the repository root in the [project environment](docs/reproduction.md):
 
 ```bash
-python scripts/build_full_validation_report.py
+python scripts/plot_locked_results.py
 python -m pytest -q tests
 ```
 
-**Contribution and AI use.** The team ran the Kaggle jobs and designed an audit of candidate selection, endpoint dependence and reverse lookup. OGB supplies the dataset and reference evaluator. The model implementations follow the published TransE and ComplEx formulations. Codex assisted with code, verification and writing. The team is responsible for interpreting and presenting the results. [Methods and sources](docs/Full_Validation_Report.pdf)
+**Our contribution.** A controlled candidate comparison, a learned endpoint-blind control, a frequency-matched sampler and an audit of paired query ranks. The team ran the Kaggle experiments. OGB supplied the data and reference evaluator; TransE and ComplEx follow their published formulations. Codex assisted with code, verification and writing. [Methods, limitations and references](docs/neurips/C3_BioKG_Final_Report.pdf)

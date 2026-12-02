@@ -1,6 +1,6 @@
 # C3 BioKG course report
 
-The draft reports the completed full-validation experiment. The held-out analysis remains pending.
+The [final course paper](C3_BioKG_Final_Report.pdf) reports full validation and the locked held-out test. The earlier validation-only PDF records the pre-test stage.
 
 To open it in Overleaf, create a project by uploading the source ZIP. Use `main.tex` as the main document and select pdfLaTeX. The ZIP contains the manuscript, style and vector figure. The bibliography is in the manuscript.
 

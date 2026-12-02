@@ -28,7 +28,14 @@ The completed series used nine T4 jobs of 50,000 updates followed by one shared 
 
 ## Held-out release
 
-The [approved protocol](../configs/protocol.lock.json) binds the evaluator, nine checkpoints, runtime, data identities, frequency boundaries and H3 analysis. Its scientific fields match the [pending record](../configs/protocol.pending.json). The real test split remains unopened for scoring at release.
+The [approved protocol](../configs/protocol.lock.json) binds the evaluator, nine checkpoints, runtime, data identities, frequency boundaries and H3 analysis. Its scientific fields match the [pending record](../configs/protocol.pending.json). The single held-out run has now returned. Recheck the saved outputs offline using the command below.
+
+```bash
+python scripts/audit_locked_transfer.py locked_test_results.zip test_matched_candidates.npy --output work/locked-audit
+python scripts/plot_locked_results.py
+```
+
+The plot uses the committed audited tables. The reproduction commands below document how the completed release was prepared.
 
 To reproduce the private notebook, run `python scripts/build_locked_notebook.py configs/protocol.lock.json C3_locked.ipynb --lock-sha256 34e7f0e154c4edf68e69537655df69f7a21b109f15c3a3564bdb8de0bd443755`. Use the existing private validation input, T4 and Internet. Record the private version and available quota before starting. Retain the one attempt, its ZIP and the separate matched candidate arrays. If only export fails after scoring, recover from the same workspace using Source, Setup and Export. Review any interrupted scoring attempt before starting another session.
 

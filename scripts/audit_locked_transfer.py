@@ -226,6 +226,12 @@ def main():
                    training_seed_delta_rr=summary["training_seed_delta_rr"],
                    candidate_seed_delta_rr=summary["candidate_seed_delta_rr"], **outcomes)
     args.output.mkdir(parents=True, exist_ok=False)
+    delta = paired[:, 1:].mean(axis=(0, 1))
+    cluster_ids = queries.loc[mask, "cluster_id"].to_numpy()
+    _, cluster_codes = np.unique(cluster_ids, return_inverse=True)
+    np.savez_compressed(args.output / "matched_cluster_totals.npz",
+                        query_count=np.bincount(cluster_codes),
+                        paired_rr_sum=np.bincount(cluster_codes, weights=delta))
     (args.output / "verified_summary.json").write_text(json.dumps(audited, indent=2) + "\n", encoding="utf-8")
     for name, frame in (("metrics_by_draw", metrics), ("model_means", model_means),
                         ("coverage", coverage), ("delta_by_draw", seeds),

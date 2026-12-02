@@ -6,7 +6,7 @@ When ranking possible side effects of a drug, how much can a model learn just fr
 
 **On the locked test, ComplEx led HeadBlind by +0.3711 MRR** with frequency-matched alternatives (paired 95% cluster-bootstrap interval **[+0.3690, +0.3730]**). All **325,740** query directions qualified. The gap was positive for each of three training seeds.
 
-[📄 Final NeurIPS course paper](docs/neurips/C3_BioKG_Final_Report.pdf) · [📊 Verified results](results/locked_test/verified_summary.json) · [🎤 Eight-minute defense](docs/defense_ru.md) · [🧪 Reproduction guide](docs/reproduction.md)
+[📄 Final NeurIPS course paper](docs/neurips/C3_BioKG_Final_Report.pdf) · [📊 Verified results](results/locked_test/verified_summary.json) · [🧪 Reproduction guide](docs/reproduction.md)
 
 <a id="compare-complex-and-headblind-directly-h3"></a>
 
@@ -34,16 +34,24 @@ Each query ranks one recorded answer against 500 alternatives of the correct typ
 
 | If you want to… | Open |
 |:--|:--|
-| Read the paper or explain it | [Final PDF](docs/neurips/C3_BioKG_Final_Report.pdf) · [LaTeX source](docs/neurips/main.tex) · [Defense notes in Russian](docs/defense_ru.md) |
+| Read the paper or explain it | [Final PDF](docs/neurips/C3_BioKG_Final_Report.pdf) · [LaTeX source](docs/neurips/main.tex) |
 | Check the numbers | [Results index](results/README.md) · [Saved-rank audit](scripts/audit_locked_transfer.py) |
 | Inspect the experiment | [Frozen protocol](configs/protocol.lock.json) · [Training budget](results/compute_budget/README.md) · [Implementation](src/biokg_audit) |
 | Trace the project history | [Validation pilots](docs/pilot_history.md) · [Original proposal](docs/archive/proposal.pdf) |
 
 <a id="reproduce-the-baseline-results"></a>
 
-## 🛠 Rebuild the graphics and run the checks
+## 🧪 Reproduce the main result
 
-From the repository root in the [project environment](docs/reproduction.md):
+After installing NumPy, run this from the repository root on CPU (verified with Python 3.12 and NumPy 1.26.4):
+
+```bash
+python scripts/reproduce_headline.py
+```
+
+Expected output: **325,740 queries, +0.3711 matched MRR, 95% interval [+0.3690, +0.3730]**. The command computes the mean and 1,000 bootstrap resamples using anonymous cluster totals derived from saved held-out ranks. The submission archive also includes a rank-level reproduction. [Full audit and environment](docs/reproduction.md)
+
+To rebuild the graphics or run the tests in the project environment:
 
 ```bash
 python scripts/plot_locked_results.py

@@ -2,6 +2,12 @@
 
 Run commands from the repository root. Install the pinned CPU requirements in a fresh environment with `python -m pip install -r requirements.txt`. For Kaggle, use the standalone notebook with the recorded T4 software environment.
 
+## Verify the held-out headline on CPU
+
+Run `python scripts/reproduce_headline.py` with NumPy installed. The committed input contains a query count and a sum of paired reciprocal-rank differences for each relation/entity-pair cluster, in the same order used by the frozen bootstrap. The offline check recomputes the main estimate and interval. The rank-level audit below also checks identities, candidate hashes and individual ranks and regenerates these cluster totals.
+
+Matching draws alternatives close to the answer in training-frequency rank. Residual count differences remain, as the matched test CountPrior MRR of 0.1167 shows. The introductory shorthand in the frozen sampler source overstates the strength of this control.
+
 ## Inspect or rebuild the full result
 
 The [audited tables](../results/full_validation) and [frequency and reverse-edge summaries](../results/validation_strata) are small enough to read directly. Regenerate the six-page report and figure with `python scripts/build_full_validation_report.py`.

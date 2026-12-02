@@ -28,9 +28,9 @@ The completed series used nine T4 jobs of 50,000 updates followed by one shared 
 
 ## Held-out release
 
-The [pending protocol](../configs/protocol.pending.json) binds the reviewed evaluator, nine checkpoint hashes, runtime, typed data identity, training-frequency boundaries and H3 analysis. The synthetic tests exercise the final scoring path. The real test split remains unopened for scoring.
+The [approved protocol](../configs/protocol.lock.json) binds the evaluator, nine checkpoints, runtime, data identities, frequency boundaries and H3 analysis. Its scientific fields match the [pending record](../configs/protocol.pending.json). The real test split remains unopened for scoring at release.
 
-After explicit team approval, reproduce the lock from the same validation ZIP at the evaluator revision recorded in the pending file. Supply the approving team member's identity to `scripts/prepare_test_lock.py SCORE_TRANSFER.zip protocol.lock.json --approved-by NAME`. Compare the result with the pending record before release. Build the private Kaggle notebook using `python scripts/build_locked_notebook.py protocol.lock.json C3_locked.ipynb --lock-sha256 DIGEST`, with the digest printed by the lock command. Use the existing private validation input and the frozen T4 environment. Retain one recorded attempt, its transfer and the separate matched candidate arrays. Review any interrupted attempt before starting another session.
+To reproduce the private notebook, run `python scripts/build_locked_notebook.py configs/protocol.lock.json C3_locked.ipynb --lock-sha256 34e7f0e154c4edf68e69537655df69f7a21b109f15c3a3564bdb8de0bd443755`. Use the existing private validation input, T4 and Internet. Record the private version and available quota before starting. Retain the one attempt, its ZIP and the separate matched candidate arrays. If only export fails after scoring, recover from the same workspace using Source, Setup and Export. Review any interrupted scoring attempt before starting another session.
 
 ## Historical baseline data and outputs
 

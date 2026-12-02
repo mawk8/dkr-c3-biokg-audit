@@ -1,10 +1,16 @@
 # December 1 decision and path to submission
 
+## December 2 release and submission requirements
+
+The course report uses the official NeurIPS article style. Its main text, including tables and figures, is limited to four pages. Include an abstract, introduction, methodology, results, discussion and conclusion, followed by references. Additional material belongs after the main text. The longer validation PDF remains the technical record of the December 1 analysis.
+
+For the held-out result, report the paired effect, conditional cluster interval, coverage and three seed-specific differences. A positive interval supports a statement about these scorers on these benchmark queries. If the matched cohort is empty, record H3 as unevaluated. Keep the checkpoint selection, candidate protocol and cohort rule fixed. Run one private Kaggle version and retain the attempt record and outputs.
+
 ## Current status after the returned Kaggle exports
 
 All nine training jobs completed. The full validation score transfer covers 325,772 queries, all with a full matched pool. An independent rank audit reproduced the paired MRR gap of +0.3709 [0.3690, 0.3729] from 36 per-query score files. The scoring session through export took 38 min 51 s. [Read the current report](Full_Validation_Report.pdf) · [Inspect the audit](../results/full_validation/verified_summary.json)
 
-The next milestone is team approval of the [prepared held-out protocol](../configs/protocol.pending.json), followed by one recorded test evaluation. Its evaluator was checked on synthetic queries with ties, invalid negatives, complete and empty matched cohorts. A validation result can already be defended using the [eight-minute outline](defense_ru.md). The schedule and budgets below record the original decision.
+The [approved held-out protocol](../configs/protocol.lock.json) was reproduced from the reviewed revision on December 2. Its scientific fields match the [pending record](../configs/protocol.pending.json). The next milestone is one recorded test evaluation in the private Kaggle session. The [eight-minute outline](defense_ru.md) covers the completed validation results.
 
 **The common horizon is 50,000 updates.** On December 1 the account holder reported **24 h 24 min free out of 30 h** after the TransE probe. Nine T4 training jobs and one shared full-validation job are forecast to occupy 6.192 GPU-hours. The exact reservation is 7.431 hours with 20% headroom. Training requires separate authorization. [Recorded decision](../configs/validation_decision.json)
 

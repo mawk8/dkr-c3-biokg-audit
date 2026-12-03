@@ -32,7 +32,7 @@ Each query ranks one recorded answer against 500 alternatives of the correct typ
 
 ## Model weights
 
-[Download the nine selected checkpoints from Google Drive](https://drive.google.com/file/d/1OZDj5aFGywLFO8ddyrzj-X65f8w_Wih0/view?usp=sharing) · [Kaggle dataset: dkr project weights for the models](https://www.kaggle.com/datasets/mawk78/dkr-temprory-dataset/data). The weights ZIP includes a manifest with each training seed, selected step and SHA-256. The offline main-result check below uses only the included cluster totals.
+[Download the nine selected checkpoints from Google Drive](https://drive.google.com/file/d/1OZDj5aFGywLFO8ddyrzj-X65f8w_Wih0/view?usp=sharing) · [Kaggle dataset: dkr project weights for the models](https://www.kaggle.com/datasets/mawk78/dkr-temprory-dataset). The weights ZIP includes a manifest with each training seed, selected step and SHA-256. The offline main-result check below uses only the included cluster totals.
 
 ## 🗂 Explore the project
 

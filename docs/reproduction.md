@@ -34,6 +34,8 @@ The completed series used nine T4 jobs of 50,000 updates followed by one shared 
 
 ## Held-out release
 
+[Portable scoring checkpoints (Google Drive)](https://drive.google.com/file/d/1OZDj5aFGywLFO8ddyrzj-X65f8w_Wih0/view?usp=sharing) include the nine validation-selected weights, their manifest and the approved protocol. The Kaggle input used by the scoring notebook is [dkr project weights for the models](https://www.kaggle.com/datasets/mawk78/dkr-temprory-dataset/data).
+
 The [approved protocol](../configs/protocol.lock.json) binds the evaluator, nine checkpoints, runtime, data identities, frequency boundaries and H3 analysis. Its scientific fields match the [pending record](../configs/protocol.pending.json). The single held-out run has now returned. Recheck the saved outputs offline using the command below.
 
 ```bash

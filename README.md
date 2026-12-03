@@ -30,6 +30,10 @@ Each query ranks one recorded answer against 500 alternatives of the correct typ
 - **Popularity still matters.** The simple count prior fell from 0.3381 to 0.1167 MRR on test. Matching uses proximity in frequency rank, which can leave sizeable count differences. The two learned scorers also differ in their scoring functions, so the gap does not isolate a causal effect of endpoint access.
 - **The reverse-edge comparison had an empty group.** Zero of 201,028 applicable held-out query directions had the exact reversed answer triple in training. Other paths through the graph remain possible. [Coverage by stratum](results/locked_test/coverage.csv)
 
+## Model weights
+
+[Download the nine selected checkpoints from Google Drive](https://drive.google.com/file/d/1OZDj5aFGywLFO8ddyrzj-X65f8w_Wih0/view?usp=sharing) · [Kaggle dataset: dkr project weights for the models](https://www.kaggle.com/datasets/mawk78/dkr-temprory-dataset/data). The weights ZIP includes a manifest with each training seed, selected step and SHA-256. The offline main-result check below uses only the included cluster totals.
+
 ## 🗂 Explore the project
 
 | If you want to… | Open |
